@@ -65,9 +65,15 @@ namespace _Project.Scripts.Fleet
                     if (ship == null)
                         continue;
                     float max = ship.totalHealth > 0f ? ship.totalHealth : 100f;
+                    float current = max;
+                    if (ShipHealthFile.TryGet(ship.saveId, out float savedCurrent, out float savedMax))
+                    {
+                        current = savedCurrent;
+                        max = savedMax;
+                    }
                     _ships.Add(ship);
                     _max.Add(max);
-                    _current.Add(max);
+                    _current.Add(current);
                 }
             }
 
@@ -110,6 +116,14 @@ namespace _Project.Scripts.Fleet
 
         public void OrderMove(Vector3 worldPosition)
         {
+            var fleet = FleetManager.Instance;
+            if (fleet != null && fleet.selectedShips.Count > 0)
+            {
+                fleet.MoveSelected(worldPosition);
+                Debug.Log($"[Governor] {fleet.selectedShips.Count} selected ship(s) to {worldPosition}");
+                return;
+            }
+
             if (FlagshipBody != null && FlagshipBody.gameObject.activeInHierarchy)
             {
                 FlagshipBody.enabled = true;

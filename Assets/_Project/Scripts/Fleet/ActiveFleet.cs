@@ -123,12 +123,21 @@ namespace _Project.Scripts.Fleet
                 {
                     if (ship == null)
                         continue;
+
+                    float current = ship.totalHealth;
+                    float max = ship.totalHealth;
+                    if (ShipHealthFile.TryGet(ship.saveId, out float savedCurrent, out float savedMax))
+                    {
+                        current = savedCurrent;
+                        max = savedMax;
+                    }
+
                     record.ships.Add(new ActiveFleetShipRecord
                     {
                         shipId = ship.saveId,
                         shipName = ship.shipName,
-                        currentHealth = ship.totalHealth,
-                        maxHealth = ship.totalHealth,
+                        currentHealth = current,
+                        maxHealth = max,
                         alive = true
                     });
                 }

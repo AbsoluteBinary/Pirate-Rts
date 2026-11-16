@@ -20,6 +20,9 @@ namespace _Project.Scripts.Fleet
         public List<PlayerCombatMovementController> activeShips = new List<PlayerCombatMovementController>();
         public PlayerCombatMovementController flagship;
 
+        [Header("Move")]
+        public bool formationMove = true;
+
         public readonly List<PlayerCombatMovementController> selectedShips = new List<PlayerCombatMovementController>();
 
         // === NEW: Event for HUD refresh ===
@@ -137,6 +140,7 @@ namespace _Project.Scripts.Fleet
             {
                 for (int i = 0; i < PendingLaunch.Size; i++)
                     SpawnOne(PendingLaunch.Ships[i], i, i == PendingLaunch.FlagShipIndex, PendingLaunch.FlagShipIndex);
+                SelectAll();
                 return;
             }
         }
@@ -191,7 +195,7 @@ namespace _Project.Scripts.Fleet
         {
             if (slot == flagshipIndex) return Vector3.zero;
 
-            const float spacing = 6f;
+            const float spacing = 2f;
 
             // Wing index = place among the non-flagship slots, in ascending slot order.
             int wing = 0;
@@ -249,11 +253,111 @@ namespace _Project.Scripts.Fleet
             NotifyFleetChanged();
         }
 
+        public void SelectOnly(PlayerCombatMovementController ship)
+        {
+            selectedShips.Clear();
+            if (ship != null) selectedShips.Add(ship);
+            NotifyFleetChanged();
+        }
+
+        public void AddToSelection(PlayerCombatMovementController ship)
+        {
+            if (ship != null && !selectedShips.Contains(ship))
+                selectedShips.Add(ship);
+            NotifyFleetChanged();
+        }
+
         public void SelectAll()
         {
             selectedShips.Clear();
             selectedShips.AddRange(activeShips);
             NotifyFleetChanged();
+        }
+
+        public bool IsSelected(PlayerCombatMovementController ship)
+        {
+            return ship != null && selectedShips.Contains(ship);
+        }
+
+        // Lead goes to the point; the other selected ships take the inverted V behind it,
+        // turned so "behind" is opposite the move direction.
+        public void MoveSelected(Vector3 worldPosition)
+        {
+            // Lead: the flagship if it is selected, else the first selected ship.
+            PlayerCombatMovementController lead = null;
+            if (IsLive(flagship) && selectedShips.Contains(flagship))
+                lead = flagship;
+            else
+            {
+                foreach (var ship in selectedShips)
+                {
+                    if (!IsLive(ship)) continue;
+                    lead = ship;
+                    break;
+                }
+            }
+
+            if (lead == null)
+                return;
+
+            // Stack move: every live selected ship goes to the same point.
+            if (!formationMove)
+            {
+                foreach (var ship in selectedShips)
+                {
+                    if (!IsLive(ship)) continue;
+                    ship.enabled = true;
+                    ship.MoveToLocation(worldPosition);
+                }
+                return;
+            }
+
+            Vector3 direction = worldPosition - lead.transform.position;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.01f)
+            {
+                direction = lead.transform.forward;
+                direction.y = 0f;
+            }
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = Vector3.left;
+            direction.Normalize();
+
+            // Wing ships: every selected live ship except the lead, in activeShips order.
+            var wings = new List<PlayerCombatMovementController>();
+            foreach (var ship in activeShips)
+            {
+                if (ship == lead || !IsLive(ship) || !selectedShips.Contains(ship))
+                    continue;
+                wings.Add(ship);
+            }
+
+            lead.enabled = true;
+            lead.MoveToLocation(worldPosition);
+
+            int count = wings.Count + 1;
+            for (int w = 0; w < wings.Count; w++)
+            {
+                // Slot w + 1 with flagshipIndex 0 gives wing index w in FormationOffset.
+                Vector3 offset = FormationOffset(w + 1, 0, count);
+                Vector3 target = worldPosition + RotateFormationOffset(offset, direction);
+
+                wings[w].enabled = true;
+                wings[w].MoveToLocation(target);
+            }
+        }
+
+        // FormationOffset is built for facing -X (+X behind, +Z side). Turn it to face 'direction'.
+        private static Vector3 RotateFormationOffset(Vector3 offset, Vector3 direction)
+        {
+            Vector3 behind = -direction;
+            Vector3 side = Vector3.Cross(Vector3.up, direction);
+            return behind * offset.x + side * offset.z;
+        }
+
+        private static bool IsLive(PlayerCombatMovementController ship)
+        {
+            return ship != null && ship.gameObject.activeInHierarchy;
         }
     }
 }

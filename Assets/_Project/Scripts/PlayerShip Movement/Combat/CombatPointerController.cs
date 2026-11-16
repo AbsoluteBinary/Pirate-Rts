@@ -1,6 +1,7 @@
 using DG.Tweening;
 using TGS;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using _Project.Scripts.Fleet;
 
 namespace _Project.Scripts.PlayerShip_Movement.Combat
@@ -17,6 +18,9 @@ namespace _Project.Scripts.PlayerShip_Movement.Combat
         [SerializeField] private float dropDuration = 0.8f;
         [SerializeField] private Ease dropEase = Ease.OutBounce;
 
+        [Header("Move Plane")]
+        [SerializeField] private float planeHeight = 0f;
+
         private GameObject currentPointer;
 
         private void Awake()
@@ -30,21 +34,33 @@ namespace _Project.Scripts.PlayerShip_Movement.Combat
             if (tgs == null)
                 tgs = TerrainGridSystem.instance;
 
-            if (tgs != null)
-                tgs.OnCellClick += OnCellClick;
-            else
-                Debug.LogError("CombatPointerController: Could not find TerrainGridSystem!");
+            // Move orders no longer come from the grid; right-click is read in Update.
         }
 
-        private void OnCellClick(TerrainGridSystem sender, int cellIndex, int buttonIndex)
+        private void Update()
         {
-            if (buttonIndex != 1) return; // Only right-click
+            var mouse = Mouse.current;
+            var cam = Camera.main;
+            if (mouse == null || cam == null)
+                return;
 
+            if (!mouse.rightButton.wasPressedThisFrame)
+                return;
+
+            // Hit a flat plane at planeHeight. Raycast returns false if parallel or behind the camera.
+            Ray ray = cam.ScreenPointToRay(mouse.position.ReadValue());
+            var plane = new Plane(Vector3.up, new Vector3(0f, planeHeight, 0f));
+            if (!plane.Raycast(ray, out float enter) || enter <= 0f)
+                return;
+
+            IssueMove(ray.GetPoint(enter));
+        }
+
+        private void IssueMove(Vector3 targetPos)
+        {
             // Clean up previous pointer
             if (currentPointer != null)
                 Destroy(currentPointer);
-
-            Vector3 targetPos = tgs.CellGetPosition(cellIndex);
 
             // Spawn pointer above
             Vector3 spawnPos = targetPos + Vector3.up * dropHeight;
@@ -81,12 +97,6 @@ namespace _Project.Scripts.PlayerShip_Movement.Combat
                         Destroy(currentPointer, fadeDuration);
                     }
                 });
-        }
-
-        private void OnDestroy()
-        {
-            if (tgs != null)
-                tgs.OnCellClick -= OnCellClick;
         }
     }
 }

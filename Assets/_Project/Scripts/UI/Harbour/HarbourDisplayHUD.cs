@@ -36,6 +36,9 @@ namespace _Project.Scripts.UI.Harbour
             HUDMenuButtonsEventBus.TriggerHUDEnterWorldClicked();
         }
 
+        // Resources block is hidden for now; methods and fields are kept.
+        private static readonly bool ShowResourcesBlock = false;
+
         private void OnGUI()
         {
             // TOP LEFT: Player Profile
@@ -67,6 +70,9 @@ namespace _Project.Scripts.UI.Harbour
             GUILayout.EndArea();
 
             // BOTTOM LEFT: Resources with Icons + Bars
+            if (!ShowResourcesBlock)
+                return;
+
             GUILayout.BeginArea(new Rect(20, Screen.height - 220, 300, 200), GUI.skin.box);
             GUILayout.Label("<b>Resources</b>");
 

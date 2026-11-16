@@ -55,6 +55,9 @@ namespace _Project.Scripts.Harbour.Data.HUDData
         private Label _inspectCargo;
         
         private readonly List<VisualElement> _shipListRows = new();
+        private readonly List<Label> _shipStatusLabels = new();
+        private static readonly Color OccupiedColor = new Color(0.85f, 0.55f, 0.25f);
+        private static readonly Color AvailableColor = new Color(0.45f, 0.75f, 0.45f);
 
         
         
@@ -67,6 +70,12 @@ namespace _Project.Scripts.Harbour.Data.HUDData
         private readonly bool[] _slotOccupied = new bool[FleetSize];
         private readonly VisualElement[] _slotFrames = new VisualElement[FleetSize];
         private readonly Button[] _slotButtons = new Button[FleetSize];
+        private readonly VisualElement[] _slotHealthTracks = new VisualElement[FleetSize];
+        private readonly VisualElement[] _slotHealthFills = new VisualElement[FleetSize];
+        private readonly HashSet<int> _selectedSlots = new();
+        private readonly List<int> _repairTargets = new();
+        private Label _ironCostLabel;
+        private static readonly Color SlotBorderColor = new Color(0.4f, 0.8f, 1f, 0.9f);
         private Label _selectedHealthLabel;
         private Label _selectedHealthValue;
         private Label _selectedShipName;
@@ -201,6 +210,7 @@ namespace _Project.Scripts.Harbour.Data.HUDData
             CloseMyShipsPanel();
             _highlightedShipIndex = -1;
             _shipListRows.Clear();
+            _shipStatusLabels.Clear();
             
             // if (builtShipInventory != null && builtShipInventory.ships.Count > 0)
             //     HighlightShip(0);
@@ -396,11 +406,66 @@ namespace _Project.Scripts.Harbour.Data.HUDData
                 nameLabel.style.flexGrow = 1;
                 row.Add(nameLabel);
 
+                var statusLabel = new Label { name = "ShipStatus" };
+                statusLabel.style.fontSize = 12;
+                statusLabel.style.marginRight = 8;
+                statusLabel.style.flexShrink = 0;
+                statusLabel.pickingMode = PickingMode.Ignore;
+                row.Add(statusLabel);
+
                 list.Add(row);
                 _shipListRows.Add(row);
+                _shipStatusLabels.Add(statusLabel);
             }
 
+            RefreshShipStatusLabels();
             return list;
+        }
+
+        // Occupied = in a current dock slot or in any saved fleet. Label only; rows are never removed.
+        private bool IsShipOccupied(ShipBlueprint ship)
+        {
+            if (ship == null) return false;
+
+            for (int i = 0; i < _slotShips.Length; i++)
+            {
+                var slotShip = _slotShips[i];
+                if (slotShip == null) continue;
+                if (slotShip == ship ||
+                    (!string.IsNullOrEmpty(ship.saveId) && slotShip.saveId == ship.saveId))
+                    return true;
+            }
+
+            if (fleetInventory == null || string.IsNullOrEmpty(ship.saveId))
+                return false;
+
+            foreach (var fleet in fleetInventory.fleets)
+            {
+                if (fleet == null || fleet.ships == null) continue;
+                foreach (var fleetShip in fleet.ships)
+                {
+                    if (fleetShip != null && fleetShip.saveId == ship.saveId)
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void RefreshShipStatusLabels()
+        {
+            if (builtShipInventory == null) return;
+
+            for (int i = 0; i < _shipStatusLabels.Count; i++)
+            {
+                var label = _shipStatusLabels[i];
+                if (label == null) continue;
+
+                var ship = i < builtShipInventory.ships.Count ? builtShipInventory.ships[i] : null;
+                bool occupied = IsShipOccupied(ship);
+                label.text = occupied ? "Occupied" : "Available";
+                label.style.color = occupied ? OccupiedColor : AvailableColor;
+            }
         }
 
         private VisualElement CreateMyShipsInspectPane()
@@ -503,7 +568,14 @@ namespace _Project.Scripts.Harbour.Data.HUDData
                     : new Color(0.14f, 0.18f, 0.34f);
 
             _inspectShipName.text = ship.shipName;
-            _inspectHealthValue.text = $"{ship.totalHealth:0} / {ship.totalHealth:0}";
+            float inspectCurrent = ship.totalHealth;
+            float inspectMax = ship.totalHealth;
+            if (ShipHealthFile.TryGet(ship.saveId, out float savedCurrent, out float savedMax))
+            {
+                inspectCurrent = savedCurrent;
+                inspectMax = savedMax;
+            }
+            _inspectHealthValue.text = $"{inspectCurrent:0} / {inspectMax:0}";
             if (_inspectWeight != null) _inspectWeight.text = $"Weight:  {ship.totalWeight:0} t";
             if (_inspectFuel != null) _inspectFuel.text = "Fuel:  0";
             if (_inspectCargo != null) _inspectCargo.text = "Cargo Hold:  0 / 0";
@@ -525,12 +597,28 @@ namespace _Project.Scripts.Harbour.Data.HUDData
             if (ship == null) return;
 
             int slot = _pendingDockSlot;
+
+            // One built ship can only sit in one slot. Re-picking it for its own slot is fine.
+            for (int i = 0; i < _slotShips.Length; i++)
+            {
+                if (i == slot || _slotShips[i] == null)
+                    continue;
+                if (_slotShips[i] == ship ||
+                    (!string.IsNullOrEmpty(ship.saveId) && _slotShips[i].saveId == ship.saveId))
+                {
+                    Debug.LogWarning($"[Fleet] '{ship.shipName}' is already in a slot.");
+                    return;
+                }
+            }
+
             _slotOccupied[slot] = true;
             _slotShips[slot] = ship;
             RefreshSlotButton(slot);
             ApplyDockSlotPortrait(slot);
 
             Debug.Log($"My Ships: '{ship.shipName}' -> Dock slot {slot}");
+            RefreshSlotHealthBar(slot);
+            RefreshShipStatusLabels();
             CloseMyShipsPanel();
             RefreshFlagshipHealth();
         }
@@ -1090,6 +1178,8 @@ namespace _Project.Scripts.Harbour.Data.HUDData
 
             HideRecallPopup();
             RefreshFlagshipHealth();
+            RefreshAllSlotHealthBars();
+            RefreshShipStatusLabels();
         }
 
         private VisualElement CreateSaveFleetRow()
@@ -1177,6 +1267,9 @@ namespace _Project.Scripts.Harbour.Data.HUDData
             _fleetStoragePanel.style.translate = new Translate(0, 0);
             _fleetStoragePanel.style.opacity = shown;
             _fleetStoragePanel.pickingMode = shown > 0.92f ? PickingMode.Position : PickingMode.Ignore;
+            // Closed, the panel sits over the centre slots. pickingMode on the parent does not stop
+            // its children (header, storage slots) taking clicks, so hide the whole subtree when closed.
+            _fleetStoragePanel.style.visibility = shown > 0f ? Visibility.Visible : Visibility.Hidden;
         }
 
         private bool TrySaveFleet()
@@ -1228,6 +1321,7 @@ namespace _Project.Scripts.Harbour.Data.HUDData
 
             fleetInventory?.EnsureHydrated(builtShipInventory);
             RefreshFleetStorageList();
+            RefreshShipStatusLabels();
             Debug.Log($"<color=lime>[Fleet] Saved '{fleetName}' | count={fleetInventory?.fleets.Count ?? 0}</color>");
             return true;
         }
@@ -1501,6 +1595,8 @@ namespace _Project.Scripts.Harbour.Data.HUDData
 
             Debug.Log($"<color=lime>[Fleet] Loaded '{fleet.fleetName}'</color>");
             RefreshFlagshipHealth();
+            RefreshAllSlotHealthBars();
+            RefreshShipStatusLabels();
         }
         
         private VisualElement CreateSelectedShipInfoPanel()
@@ -1578,8 +1674,7 @@ namespace _Project.Scripts.Harbour.Data.HUDData
                     _selectedFuel.text = "Fuel:  0";
                 if (_selectedCargo != null)
                     _selectedCargo.text = "Cargo Hold:  0 / 0";
-                _repairReady = false;
-                _repairRunning = false;
+                RefreshRepairSelection();
                 return;
             }
 
@@ -1609,7 +1704,7 @@ namespace _Project.Scripts.Harbour.Data.HUDData
                 _selectedFuel.text = "Fuel:  0";
             if (_selectedCargo != null)
                 _selectedCargo.text = "Cargo Hold:  0 / 0";
-            UpdateRepairTimer(current, max);
+            RefreshRepairSelection();
         }
 
         private void UpdateRepairTimer(float current, float max)
@@ -1632,7 +1727,24 @@ namespace _Project.Scripts.Harbour.Data.HUDData
             if (_repairRunning || !_repairReady || _repairSecondsRemaining <= 0f)
                 return;
 
+            _repairTargets.Clear();
+            _repairTargets.AddRange(SelectedOccupiedSlots());
+            if (_repairTargets.Count == 0)
+                return;
+
             _repairRunning = true;
+        }
+
+        private void RepairInstantly()
+        {
+            var slots = SelectedOccupiedSlots();
+            if (slots.Count == 0)
+                return;
+
+            _repairRunning = false;
+            _repairTargets.Clear();
+            RepairSlotsToFull(slots);
+            RefreshFlagshipHealth();
         }
 
         private void Update()
@@ -1655,30 +1767,151 @@ namespace _Project.Scripts.Harbour.Data.HUDData
 
         private void CompleteRepair()
         {
-            var ship = _slotShips[FlagShipIndex];
-            if (ship == null)
+            var slots = new List<int>(_repairTargets);
+            _repairTargets.Clear();
+            if (slots.Count == 0)
                 return;
 
+            RepairSlotsToFull(slots);
+            _repairReady = false;
+            RefreshFlagshipHealth();
+        }
+
+        // Writes currentHealth = maxHealth for each slot's ShipBuildRecord, then refreshes that slot's bar.
+        private void RepairSlotsToFull(List<int> slots)
+        {
             var store = new JsonShipSaveStore();
             if (!store.TryRead(out var data) || data?.ships == null)
                 return;
 
-            foreach (var record in data.ships)
+            bool changed = false;
+            foreach (int slot in slots)
             {
-                if (record.id != ship.saveId)
+                var ship = slot >= 0 && slot < FleetSize && _slotOccupied[slot] ? _slotShips[slot] : null;
+                if (ship == null || string.IsNullOrEmpty(ship.saveId))
                     continue;
 
-                float max = record.maxHealth > 0f
-                    ? record.maxHealth
-                    : (ship.totalHealth > 0f ? ship.totalHealth : 100f);
-                record.maxHealth = max;
-                record.currentHealth = max;
-                store.Write(data);
-                break;
+                foreach (var record in data.ships)
+                {
+                    if (record.id != ship.saveId)
+                        continue;
+
+                    float max = record.maxHealth > 0f
+                        ? record.maxHealth
+                        : (ship.totalHealth > 0f ? ship.totalHealth : 100f);
+                    record.maxHealth = max;
+                    record.currentHealth = max;
+                    changed = true;
+                    break;
+                }
             }
 
-            _repairReady = false;
-            RefreshFlagshipHealth();
+            if (changed)
+                store.Write(data);
+
+            foreach (int slot in slots)
+                RefreshSlotHealthBar(slot);
+        }
+
+        // ---- Slot selection for repair ----
+
+        private void ToggleSlotSelection(int index)
+        {
+            if (index < 0 || index >= FleetSize) return;
+
+            if (!_selectedSlots.Remove(index))
+                _selectedSlots.Add(index);
+
+            ApplySlotSelectionVisual(index);
+            RefreshRepairSelection();
+        }
+
+        private void SelectFleetSlots()
+        {
+            for (int i = 0; i < FleetSize; i++)
+            {
+                if (_slotOccupied[i] && _slotShips[i] != null)
+                    _selectedSlots.Add(i);
+                ApplySlotSelectionVisual(i);
+            }
+
+            RefreshRepairSelection();
+        }
+
+        private void ApplySlotSelectionVisual(int index)
+        {
+            var frame = _slotFrames[index];
+            if (frame == null) return;
+
+            bool selected = _selectedSlots.Contains(index);
+            Color c = selected ? Color.cyan : SlotBorderColor;
+            float w = selected ? 3f : 2f;
+            frame.style.borderTopColor = c;
+            frame.style.borderRightColor = c;
+            frame.style.borderBottomColor = c;
+            frame.style.borderLeftColor = c;
+            frame.style.borderTopWidth = w;
+            frame.style.borderRightWidth = w;
+            frame.style.borderBottomWidth = w;
+            frame.style.borderLeftWidth = w;
+        }
+
+        private List<int> SelectedOccupiedSlots()
+        {
+            var result = new List<int>();
+            for (int i = 0; i < FleetSize; i++)
+            {
+                if (_selectedSlots.Contains(i) && _slotOccupied[i] && _slotShips[i] != null)
+                    result.Add(i);
+            }
+            return result;
+        }
+
+        private float MissingHealth(int slot)
+        {
+            var ship = _slotOccupied[slot] ? _slotShips[slot] : null;
+            if (ship == null) return 0f;
+
+            float max = ship.totalHealth > 0f ? ship.totalHealth : 100f;
+            float current = max;
+            if (!string.IsNullOrEmpty(ship.saveId)
+                && ShipHealthFile.TryGet(ship.saveId, out float savedCurrent, out float savedMax))
+            {
+                max = savedMax;
+                current = savedCurrent;
+            }
+
+            return Mathf.Max(0f, max - current);
+        }
+
+        // Display only: Iron = 10 per 10 missing health, rounded up per ship. Timer = 5 s per 100 missing.
+        private void RefreshRepairSelection()
+        {
+            int iron = 0;
+            float missingTotal = 0f;
+            foreach (int slot in SelectedOccupiedSlots())
+            {
+                float missing = MissingHealth(slot);
+                missingTotal += missing;
+                iron += Mathf.CeilToInt(missing / 10f) * 10;
+            }
+
+            if (_ironCostLabel != null)
+                _ironCostLabel.text = iron.ToString();
+
+            if (_repairRunning)
+                return;
+
+            if (missingTotal > 0f)
+            {
+                UpdateRepairTimer(0f, missingTotal);
+            }
+            else
+            {
+                _repairReady = false;
+                _repairSecondsRemaining = 0f;
+                SetRepairTimerText(0f);
+            }
         }
 
         private void SetRepairTimerText(float seconds)
@@ -1755,8 +1988,36 @@ namespace _Project.Scripts.Harbour.Data.HUDData
             
             ApplyHexSprite(frame);
 
+            int frameIndex = index;
+            frame.pickingMode = PickingMode.Position;
+            frame.RegisterCallback<ClickEvent>(_ => ToggleSlotSelection(frameIndex));
+
             _slotFrames[index] = frame;
+            ApplySlotSelectionVisual(index);
             col.Add(frame);
+
+            var healthTrack = new VisualElement { name = $"SlotHealthTrack_{index}" };
+            healthTrack.style.width = 88;
+            healthTrack.style.height = 6;
+            healthTrack.style.marginTop = 6;
+            healthTrack.style.backgroundColor = new Color(0.05f, 0.06f, 0.10f, 0.95f);
+            healthTrack.style.borderTopLeftRadius = 3;
+            healthTrack.style.borderTopRightRadius = 3;
+            healthTrack.style.borderBottomLeftRadius = 3;
+            healthTrack.style.borderBottomRightRadius = 3;
+            healthTrack.style.overflow = Overflow.Hidden;
+            healthTrack.pickingMode = PickingMode.Ignore;
+
+            var healthFill = new VisualElement { name = $"SlotHealthFill_{index}" };
+            healthFill.style.height = Length.Percent(100);
+            healthFill.style.width = Length.Percent(0);
+            healthFill.style.backgroundColor = new Color(0.25f, 0.80f, 0.35f);
+            healthFill.pickingMode = PickingMode.Ignore;
+            healthTrack.Add(healthFill);
+
+            _slotHealthTracks[index] = healthTrack;
+            _slotHealthFills[index] = healthFill;
+            col.Add(healthTrack);
 
             var btn = new Button();
             btn.style.minWidth = 92;
@@ -1775,7 +2036,45 @@ namespace _Project.Scripts.Harbour.Data.HUDData
             _slotButtons[index] = btn;
             col.Add(btn);
 
+            RefreshSlotHealthBar(index);
             return col;
+        }
+
+        // Slot health bar: ShipHealthFile first, else totalHealth for both. Empty slot hides the bar.
+        private void RefreshSlotHealthBar(int index)
+        {
+            if (index < 0 || index >= FleetSize) return;
+
+            var track = _slotHealthTracks[index];
+            var fill = _slotHealthFills[index];
+            if (track == null || fill == null) return;
+
+            var ship = _slotOccupied[index] ? _slotShips[index] : null;
+            if (ship == null)
+            {
+                fill.style.width = Length.Percent(0);
+                track.style.visibility = Visibility.Hidden;
+                return;
+            }
+
+            float max = ship.totalHealth > 0f ? ship.totalHealth : 100f;
+            float current = max;
+            if (!string.IsNullOrEmpty(ship.saveId)
+                && ShipHealthFile.TryGet(ship.saveId, out float savedCurrent, out float savedMax))
+            {
+                max = savedMax;
+                current = savedCurrent;
+            }
+
+            float pct = max > 0f ? Mathf.Clamp01(current / max) * 100f : 0f;
+            fill.style.width = Length.Percent(pct);
+            track.style.visibility = Visibility.Visible;
+        }
+
+        private void RefreshAllSlotHealthBars()
+        {
+            for (int i = 0; i < FleetSize; i++)
+                RefreshSlotHealthBar(i);
         }
 
         private void ApplyHexSprite(VisualElement frame)
@@ -1803,6 +2102,8 @@ namespace _Project.Scripts.Harbour.Data.HUDData
                 ApplyDockSlotPortrait(index);
                 RefreshSlotButton(index);
                 RefreshFlagshipHealth();
+                RefreshSlotHealthBar(index);
+                RefreshShipStatusLabels();
                 Debug.Log($"DockHUD: slot {index} emptied");
                 return;
             }
@@ -1913,6 +2214,8 @@ namespace _Project.Scripts.Harbour.Data.HUDData
             amount.style.paddingBottom = 2;
             amount.style.marginRight = 8;
             cell.Add(amount);
+            if (materialName == "Iron")
+                _ironCostLabel = amount;
             
             var def = walletHolder != null && walletHolder.Catalog != null
                 ? walletHolder.Catalog.Get(materialName)
@@ -1975,6 +2278,21 @@ namespace _Project.Scripts.Harbour.Data.HUDData
 
             row.Add(CreateBeginRepairsColumn());
             row.Add(CreateInstantRepairColumn());
+
+            var selectFleet = new Button { text = "Select Fleet" };
+            selectFleet.name = "SelectFleetChip";
+            selectFleet.style.alignSelf = Align.FlexEnd;
+            selectFleet.style.marginLeft = 24;
+            selectFleet.style.height = 30;
+            selectFleet.style.fontSize = 13;
+            selectFleet.style.color = Color.white;
+            selectFleet.style.backgroundColor = new Color(0.15f, 0.34f, 0.30f);
+            selectFleet.style.borderTopLeftRadius = 15;
+            selectFleet.style.borderTopRightRadius = 15;
+            selectFleet.style.borderBottomLeftRadius = 15;
+            selectFleet.style.borderBottomRightRadius = 15;
+            selectFleet.clicked += SelectFleetSlots;
+            row.Add(selectFleet);
             return row;
         }
 
@@ -2009,6 +2327,7 @@ namespace _Project.Scripts.Harbour.Data.HUDData
 
             var btn = new Button { text = "Repair Instantly" };
             StyleRepairButton(btn);
+            btn.clicked += RepairInstantly;
             col.Add(btn);
 
             var costRow = new VisualElement();

@@ -9293,6 +9293,7 @@ MonoBehaviour:
   dropHeight: 15
   dropDuration: 0.8
   dropEase: 30
+  planeHeight: 0
 --- !u!1001 &1189532066
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13572,6 +13573,7 @@ MonoBehaviour:
   fleetSpawnPoint: {fileID: 1312345624}
   activeShips: []
   flagship: {fileID: 0}
+  formationMove: 1
 --- !u!114 &1703750332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16596,7 +16598,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2113164206
 Transform:
   m_ObjectHideFlags: 0

@@ -5,6 +5,7 @@ using _Project.Scripts.Fleet;
 using _Project.Scripts.Persistence.TempSave;
 using _Project.Scripts.UI.WorldMap.HUDInteractions;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace _Project.Scripts.UI.Combat
@@ -20,6 +21,10 @@ namespace _Project.Scripts.UI.Combat
         private readonly VisualElement[] _shipRows = new VisualElement[ShipSlotCount];
         private readonly string[] _shipIds = new string[ShipSlotCount];
         private readonly bool[] _selected = new bool[ShipSlotCount];
+        private readonly PlayerCombatMovementController[] _rowShips = new PlayerCombatMovementController[ShipSlotCount];
+
+        private const float DoubleClickTime = 0.3f;
+        private float _lastFlagshipClick = -1f;
 
         private static readonly Color RowBorder = new Color(0.25f, 0.35f, 0.55f);
         private static readonly Color RowSelected = new Color(0.85f, 0.72f, 0.35f);
@@ -87,6 +92,7 @@ namespace _Project.Scripts.UI.Combat
             bar.Add(endBattle);
 
             root.Add(CreateShipPanel());
+            root.Add(CreateMoveToggle());
             RefreshShips();
             BindCombatMechanisms();
             BindFleetHealth();
@@ -100,12 +106,43 @@ namespace _Project.Scripts.UI.Combat
             panel.style.right = StyleKeyword.Auto;
             panel.style.bottom = 16;
             panel.style.width = 188;
-            panel.pickingMode = PickingMode.Ignore;
+            panel.pickingMode = PickingMode.Position;
 
             for (int i = 0; i < ShipSlotCount; i++)
                 panel.Add(CreateShipRow(i));
 
             return panel;
+        }
+
+        // Sits just right of the fleet panel, aligned to its bottom edge.
+        private VisualElement CreateMoveToggle()
+        {
+            var toggle = new Toggle("Formation") { name = "FormationMoveToggle" };
+            toggle.style.position = Position.Absolute;
+            toggle.style.left = 16 + 188 + 8;
+            toggle.style.bottom = 16;
+            toggle.style.paddingLeft = 6;
+            toggle.style.paddingRight = 6;
+            toggle.style.paddingTop = 3;
+            toggle.style.paddingBottom = 3;
+            toggle.style.backgroundColor = RowBackground;
+            toggle.style.borderTopLeftRadius = 4;
+            toggle.style.borderTopRightRadius = 4;
+            toggle.style.borderBottomLeftRadius = 4;
+            toggle.style.borderBottomRightRadius = 4;
+            toggle.labelElement.style.color = Color.white;
+            toggle.labelElement.style.minWidth = 0;
+            toggle.labelElement.style.marginRight = 6;
+
+            bool start = FleetManager.Instance != null ? FleetManager.Instance.formationMove : true;
+            toggle.SetValueWithoutNotify(start);
+            toggle.RegisterValueChangedCallback(evt =>
+            {
+                if (FleetManager.Instance != null)
+                    FleetManager.Instance.formationMove = evt.newValue;
+            });
+
+            return toggle;
         }
 
         private VisualElement CreateShipRow(int index)
@@ -129,7 +166,8 @@ namespace _Project.Scripts.UI.Combat
             row.style.borderTopRightRadius = 4;
             row.style.borderBottomLeftRadius = 4;
             row.style.borderBottomRightRadius = 4;
-            row.pickingMode = PickingMode.Ignore;
+            row.pickingMode = PickingMode.Position;
+            row.RegisterCallback<ClickEvent>(_ => OnShipRowClicked(index));
 
             var name = new Label("");
             name.style.unityTextAlign = TextAnchor.MiddleLeft;
@@ -168,6 +206,7 @@ namespace _Project.Scripts.UI.Combat
             {
                 _shipIds[i] = "";
                 _selected[i] = false;
+                _rowShips[i] = null;
                 _shipNames[i].text = "";
                 _shipFills[i].style.width = Length.Percent(0);
             }
@@ -192,7 +231,7 @@ namespace _Project.Scripts.UI.Combat
             {
                 var ship = ships[i];
                 _shipIds[i] = ship.shipId;
-                _selected[i] = true;
+                _selected[i] = false;
                 _shipNames[i].text = string.IsNullOrEmpty(ship.shipName) ? ship.shipId : ship.shipName;
             }
 
@@ -229,7 +268,8 @@ namespace _Project.Scripts.UI.Combat
                 var bp = combat != null ? combat.Blueprint : null;
 
                 _shipIds[i] = bp != null ? bp.saveId : "";
-                _selected[i] = true;
+                _rowShips[i] = ship;
+                _selected[i] = manager.IsSelected(ship);
                 _shipNames[i].text = bp != null && !string.IsNullOrEmpty(bp.shipName)
                     ? bp.shipName
                     : ship.gameObject.name;
@@ -298,6 +338,38 @@ namespace _Project.Scripts.UI.Combat
                 row.style.borderBottomColor = border;
                 row.style.borderLeftColor = border;
             }
+        }
+
+        private void OnShipRowClicked(int index)
+        {
+            var manager = FleetManager.Instance;
+            var ship = _rowShips[index];
+            if (manager == null || ship == null)
+                return;
+
+            // Double-click on the flagship row (row 0) selects the whole fleet.
+            bool isFlagshipRow = index == 0 && ship == manager.flagship;
+            if (isFlagshipRow)
+            {
+                float now = Time.unscaledTime;
+                if (_lastFlagshipClick >= 0f && now - _lastFlagshipClick <= DoubleClickTime)
+                {
+                    _lastFlagshipClick = -1f;
+                    manager.SelectAll();
+                    return;
+                }
+                _lastFlagshipClick = now;
+            }
+            else
+            {
+                _lastFlagshipClick = -1f;
+            }
+
+            bool shift = Keyboard.current != null && Keyboard.current.shiftKey.isPressed;
+            if (shift)
+                manager.AddToSelection(ship);
+            else
+                manager.SelectOnly(ship);
         }
 
         private void OnEndBattleClicked()
