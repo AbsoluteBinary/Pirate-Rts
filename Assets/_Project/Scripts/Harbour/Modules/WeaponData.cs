@@ -5,6 +5,9 @@ namespace _Project.Scripts.Harbour.Modules
     [CreateAssetMenu(menuName = "Harbour/Modules/Weapon", fileName = "New Weapon")]
     public class WeaponData : ModuleData
     {
+        [Header("Visual")]
+        public GameObject weaponPrefab;   // Simple model with a child named "Muzzle" (or "BarrelPivot")
+        
         [Header("Weapon Specific")]
         public WeaponCategory category = WeaponCategory.Cannon;
         

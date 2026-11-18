@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: f5391467c2b0dcaa2888bc7318cccc34
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - icon: {instanceID: 0}
+  - weaponPrefab: {fileID: 5236433646831339393, guid: c3c5fafa6ee79e1bfa9daea1b91eff6d, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

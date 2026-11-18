@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+#if UNITY_EDITOR
+using _Project.Scripts.Editor;
+#endif
 using _Project.Scripts.Harbour.Data.HUDData;
 using _Project.Scripts.Harbour.Economy;
 using UnityEngine;
@@ -947,6 +950,7 @@ namespace _Project.Scripts.Harbour.ShipBuilder
             
             private void BuildCurrentShip()
             {
+                
                 if (_currentLoadout?.hull == null)
                 {
                     Debug.LogWarning("[Build] No hull selected.");
@@ -980,6 +984,10 @@ namespace _Project.Scripts.Harbour.ShipBuilder
                 blueprint.PopulateFromLoadout(_currentLoadout, shipName);
                 blueprint.saveId = record.id;
                 builtShipInventory.Register(blueprint);
+                
+                #if UNITY_EDITOR
+                ShipBaker.Bake(_currentLoadout, shipName, record.id);
+                #endif
 
                 Debug.Log($"<color=lime>[Build] '{shipName}' saved + in yard | count={builtShipInventory.ships.Count}</color>");
             }

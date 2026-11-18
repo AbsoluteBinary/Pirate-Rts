@@ -274,8 +274,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Harbour.ShipBuilder.HullSelectionHUD
   panelRenderer: {fileID: 134604197}
   shipBuilderHUD: {fileID: 134604191}
-  availableHulls:
-  - {fileID: 11400000, guid: e653ab44b317360c7afdc07563ee785b, type: 2}
   mask: {fileID: 11400000, guid: 2ba9de62445d86e34b083ae8f09713af, type: 2}
 --- !u!114 &134604193
 MonoBehaviour:
@@ -1218,7 +1216,7 @@ MonoBehaviour:
   fleetInventory: {fileID: 11400000, guid: 86035c816fd72adc693234852e31a034, type: 2}
   walletHolder: {fileID: 379729371}
   hexSlotSprite: {fileID: 21300000, guid: dc09e84f86a2552428e2a58d7ccd79d3, type: 3}
-  coinSprite: {fileID: 21300000, guid: 911a526ffb4252a4992c21d7c8fab782, type: 3}
+  coinSprite: {fileID: 0}
   builtShipInventory: {fileID: 11400000, guid: 80120db6ea7d656f1b2559b35d4b274e, type: 2}
 --- !u!1 &892000890
 GameObject:

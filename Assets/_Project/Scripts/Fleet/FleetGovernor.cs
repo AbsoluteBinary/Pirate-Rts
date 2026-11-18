@@ -278,7 +278,6 @@ namespace _Project.Scripts.Fleet
 
                     MapFleetBodies.Remember(fleet.fleetName, visual.transform);
                 }
-
                 placed++;
             }
 

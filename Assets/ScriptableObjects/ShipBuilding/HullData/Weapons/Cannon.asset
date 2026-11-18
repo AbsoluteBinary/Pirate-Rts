@@ -26,6 +26,7 @@ MonoBehaviour:
   - id: Steel
     amount: 10
   tooltip: 
+  weaponPrefab: {fileID: 5236433646831339393, guid: c3c5fafa6ee79e1bfa9daea1b91eff6d, type: 3}
   category: 0
   damage: 25
   fireRate: 1.5
