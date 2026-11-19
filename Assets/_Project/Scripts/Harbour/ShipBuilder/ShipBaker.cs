@@ -12,7 +12,7 @@ namespace _Project.Scripts.Editor
     {
         private const string BuiltFolder = "Assets/_Project/Ships/Built/Player";
 
-        public static GameObject Bake(ShipLoadout loadout, string shipName, string saveId)
+        public static string Bake(ShipLoadout loadout, string shipName, string saveId)
         {
             if (loadout?.hull == null || loadout.hull.combatPrefab == null)
             {
@@ -68,8 +68,14 @@ namespace _Project.Scripts.Editor
 
             Object.DestroyImmediate(hullInstance);
 
+            if (saved == null)
+            {
+                Debug.LogError($"[ShipBaker] SaveAsPrefabAsset failed for '{shipName}' → {path}");
+                return null;
+            }
+
             Debug.Log($"[ShipBaker] Baked '{shipName}' → {path} | weapons attached={attached}");
-            return saved;
+            return path;
         }
 
         // 0-based position of slotId among the hull's Weapon slots, in moduleSlots order.

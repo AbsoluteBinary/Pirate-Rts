@@ -351,15 +351,28 @@ namespace _Project.Scripts.Fleet
             blueprint.shipName = record.shipName;
             blueprint.saveId = record.id;
 
-            foreach (var hull in HullLibrary.All)
+            if (!string.IsNullOrEmpty(record.bakedPrefabPath))
             {
-                if (hull == null)
-                    continue;
-                if (hull.name != record.hullId && hull.hullName != record.hullId)
-                    continue;
+#if UNITY_EDITOR
+                var baked = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(record.bakedPrefabPath);
+                if (baked != null)
+                    blueprint.shipPrefab = baked;
+#endif
+            }
 
-                blueprint.shipPrefab = hull.combatPrefab;
-                break;
+            if (blueprint.shipPrefab == null)
+            {
+                // existing hull.combatPrefab fallback (no baked path, baked prefab missing, or player build)
+                foreach (var hull in HullLibrary.All)
+                {
+                    if (hull == null)
+                        continue;
+                    if (hull.name != record.hullId && hull.hullName != record.hullId)
+                        continue;
+
+                    blueprint.shipPrefab = hull.combatPrefab;
+                    break;
+                }
             }
 
             return blueprint.shipPrefab != null ? blueprint : null;
@@ -408,15 +421,28 @@ namespace _Project.Scripts.Fleet
             blueprint.shipName = record.shipName;
             blueprint.saveId = record.id;
 
-            foreach (var hull in HullLibrary.All)
+            if (!string.IsNullOrEmpty(record.bakedPrefabPath))
             {
-                if (hull == null)
-                    continue;
-                if (hull.name != record.hullId && hull.hullName != record.hullId)
-                    continue;
+#if UNITY_EDITOR
+                var baked = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(record.bakedPrefabPath);
+                if (baked != null)
+                    blueprint.shipPrefab = baked;
+#endif
+            }
 
-                blueprint.shipPrefab = hull.combatPrefab;
-                break;
+            if (blueprint.shipPrefab == null)
+            {
+                // existing hull.combatPrefab fallback (no baked path, baked prefab missing, or player build)
+                foreach (var hull in HullLibrary.All)
+                {
+                    if (hull == null)
+                        continue;
+                    if (hull.name != record.hullId && hull.hullName != record.hullId)
+                        continue;
+
+                    blueprint.shipPrefab = hull.combatPrefab;
+                    break;
+                }
             }
 
             return blueprint.shipPrefab != null ? blueprint : null;

@@ -24,6 +24,7 @@ namespace _Project.Scripts.Persistence.TempSave
         public float totalDamageOutput;
         public float maxHealth = 100f;
         public float currentHealth = 100f;
+        public string bakedPrefabPath;
     }
 
     [Serializable]

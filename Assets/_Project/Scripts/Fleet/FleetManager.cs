@@ -149,7 +149,10 @@ namespace _Project.Scripts.Fleet
         {
             if (bp == null) return;
 
-            if (bp.shipPrefab == null)
+            // Baked prefab (hull + weapons) when the save has one; otherwise the hull combatPrefab.
+            var prefab = BakedShipPrefab.Resolve(bp.saveId, bp.shipPrefab);
+
+            if (prefab == null)
             {
                 Debug.LogWarning($"[Fleet] '{bp.shipName}' has no combat prefab. Assign it on the hull.");
                 return;
@@ -159,7 +162,7 @@ namespace _Project.Scripts.Fleet
             Vector3 spawnPos = fleetSpawnPoint.position + FormationOffset(index, flagshipIndex, PendingLaunch.Size);
             Quaternion spawnRot = Quaternion.LookRotation(Vector3.left);
 
-            GameObject shipObj = Instantiate(bp.shipPrefab, spawnPos, spawnRot);
+            GameObject shipObj = Instantiate(prefab, spawnPos, spawnRot);
             shipObj.name = bp.shipName;
             shipObj.SetActive(true);
 
@@ -187,7 +190,7 @@ namespace _Project.Scripts.Fleet
             FleetGovernor.Instance?.AttachCombatBody(movement, isFlagship);
             RegisterShip(movement, isFlagship);
 
-            Debug.Log($"[FleetManager] Spawned {bp.shipName} | flagship={isFlagship} | VFX={shipVFX != null}");
+            Debug.Log($"[FleetManager] Spawned {bp.shipName} | prefab={prefab.name} | flagship={isFlagship} | VFX={shipVFX != null}");
         }
 
         // Inverted V behind the flagship. Forward is -X, behind is +X, sides are +/-Z.

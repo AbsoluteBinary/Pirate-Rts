@@ -320,7 +320,9 @@ namespace _Project.Scripts.Harbour.Data.HUDData
         private VisualElement CreateMyShipsList()
         {
             var list = new VisualElement { name = "MyShipsList" };
-            list.style.width = Length.Percent(42f);
+            list.style.width = Length.Percent(55f);
+            list.style.flexDirection = FlexDirection.Column;
+            list.style.overflow = Overflow.Hidden;
             list.style.flexShrink = 0;
             list.style.marginRight = 12;
             list.style.paddingTop = 8;
@@ -358,16 +360,41 @@ namespace _Project.Scripts.Harbour.Data.HUDData
                 return list;
             }
 
+            var grid = new ScrollView(ScrollViewMode.Vertical) { name = "MyShipsGrid" };
+            grid.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            grid.verticalScrollerVisibility = ScrollerVisibility.Auto;
+            grid.style.flexGrow = 1;
+            grid.style.flexShrink = 1;
+            grid.style.minHeight = 0;
+            grid.contentContainer.style.flexDirection = FlexDirection.Row;
+            grid.contentContainer.style.flexWrap = Wrap.Wrap;
+            grid.contentContainer.style.alignItems = Align.FlexStart;
+            grid.contentContainer.RegisterCallback<GeometryChangedEvent>(evt =>
+            {
+                if (Mathf.Approximately(evt.newRect.width, evt.oldRect.width)) return;
+                ApplyMyShipsGridColumns(evt.newRect.width);
+            });
+            list.Add(grid);
+
             for (int i = 0; i < builtShipInventory.ships.Count; i++)
             {
                 int captured = i;
                 var ship = builtShipInventory.ships[i];
 
-                var row = new Button();
-                row.style.height = 72;
-                row.style.marginBottom = 6;
-                row.style.flexDirection = FlexDirection.Row;
+                var row = new Button { name = "ShipCell" };
+                row.style.width = Length.Percent(48f);
+                row.style.height = 150;
+                row.style.marginLeft = Length.Percent(1f);
+                row.style.marginRight = Length.Percent(1f);
+                row.style.marginTop = 0;
+                row.style.marginBottom = 8;
+                row.style.paddingTop = 6;
+                row.style.paddingBottom = 6;
+                row.style.paddingLeft = 6;
+                row.style.paddingRight = 6;
+                row.style.flexDirection = FlexDirection.Column;
                 row.style.alignItems = Align.Center;
+                row.style.justifyContent = Justify.FlexStart;
                 row.style.backgroundColor = new Color(0.14f, 0.18f, 0.34f);
                 row.style.borderTopLeftRadius = 6;
                 row.style.borderTopRightRadius = 6;
@@ -378,11 +405,11 @@ namespace _Project.Scripts.Harbour.Data.HUDData
                 var hex = new VisualElement();
                 hex.style.width = 56;
                 hex.style.height = 56;
-                hex.style.marginLeft = 6;
-                hex.style.marginRight = 10;
+                hex.style.marginBottom = 4;
                 hex.style.flexShrink = 0;
                 hex.style.alignItems = Align.Center;
                 hex.style.justifyContent = Justify.Center;
+                hex.pickingMode = PickingMode.Ignore;
                 ApplyHexSprite(hex);
 
                 var portrait = ship != null && ship.storageImage != null
@@ -395,6 +422,7 @@ namespace _Project.Scripts.Harbour.Data.HUDData
                     img.style.height = 36;
                     img.style.backgroundImage = new StyleBackground(portrait);
                     img.style.unityBackgroundScaleMode = ScaleMode.ScaleToFit;
+                    img.pickingMode = PickingMode.Ignore;
                     hex.Add(img);
                 }
 
@@ -403,23 +431,63 @@ namespace _Project.Scripts.Harbour.Data.HUDData
                 var nameLabel = new Label(ship != null ? ship.shipName : "Unknown");
                 nameLabel.style.fontSize = 14;
                 nameLabel.style.color = Color.white;
-                nameLabel.style.flexGrow = 1;
+                nameLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
+                nameLabel.style.overflow = Overflow.Hidden;
+                nameLabel.style.textOverflow = TextOverflow.Ellipsis;
+                nameLabel.style.whiteSpace = WhiteSpace.NoWrap;
+                nameLabel.style.maxWidth = Length.Percent(100f);
+                nameLabel.pickingMode = PickingMode.Ignore;
                 row.Add(nameLabel);
+
+                var hullLabel = new Label(ship?.hull != null ? ship.hull.hullName : "");
+                hullLabel.style.fontSize = 11;
+                hullLabel.style.color = new Color(0.7f, 0.8f, 0.95f);
+                hullLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
+                hullLabel.pickingMode = PickingMode.Ignore;
+                row.Add(hullLabel);
+
+                float cellCurrent = ship != null ? ship.totalHealth : 0f;
+                float cellMax = cellCurrent;
+                if (ship != null && ShipHealthFile.TryGet(ship.saveId, out float cellSavedCurrent, out float cellSavedMax))
+                {
+                    cellCurrent = cellSavedCurrent;
+                    cellMax = cellSavedMax;
+                }
+                var infoLabel = new Label(ship != null
+                    ? $"HP {cellCurrent:0}/{cellMax:0}  •  {ship.totalWeight:0} t"
+                    : "");
+                infoLabel.style.fontSize = 11;
+                infoLabel.style.color = new Color(0.7f, 0.8f, 0.95f);
+                infoLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
+                infoLabel.pickingMode = PickingMode.Ignore;
+                row.Add(infoLabel);
 
                 var statusLabel = new Label { name = "ShipStatus" };
                 statusLabel.style.fontSize = 12;
-                statusLabel.style.marginRight = 8;
+                statusLabel.style.marginTop = 2;
                 statusLabel.style.flexShrink = 0;
+                statusLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
                 statusLabel.pickingMode = PickingMode.Ignore;
                 row.Add(statusLabel);
 
-                list.Add(row);
+                grid.Add(row);
                 _shipListRows.Add(row);
                 _shipStatusLabels.Add(statusLabel);
             }
 
             RefreshShipStatusLabels();
             return list;
+        }
+
+        // 3 columns when the grid is wide enough for ~150 px cells, otherwise 2.
+        private void ApplyMyShipsGridColumns(float gridWidth)
+        {
+            float cellWidth = gridWidth >= 450f ? 31.33f : 48f;
+            foreach (var cell in _shipListRows)
+            {
+                if (cell == null) continue;
+                cell.style.width = Length.Percent(cellWidth);
+            }
         }
 
         // Occupied = in a current dock slot or in any saved fleet. Label only; rows are never removed.

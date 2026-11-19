@@ -978,16 +978,18 @@ namespace _Project.Scripts.Harbour.ShipBuilder
                     return;
                 }
 
-                _shipSave.AppendAndWrite(record);
-
                 var blueprint = ScriptableObject.CreateInstance<ShipBlueprint>();
                 blueprint.PopulateFromLoadout(_currentLoadout, shipName);
                 blueprint.saveId = record.id;
                 builtShipInventory.Register(blueprint);
                 
                 #if UNITY_EDITOR
-                ShipBaker.Bake(_currentLoadout, shipName, record.id);
+                string bakedPath = ShipBaker.Bake(_currentLoadout, shipName, record.id);
+                if (!string.IsNullOrEmpty(bakedPath))
+                    record.bakedPrefabPath = bakedPath;
                 #endif
+
+                _shipSave.AppendAndWrite(record); // single save, bakedPrefabPath already set
 
                 Debug.Log($"<color=lime>[Build] '{shipName}' saved + in yard | count={builtShipInventory.ships.Count}</color>");
             }
