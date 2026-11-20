@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb0a625b7fa891539c510c23a7e76c0, type: 3}
+  m_Name: 25mm
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Weapons.Data.AmmoType
+  displayName: 25mm Shell
+  variants:
+  - {fileID: 11400000, guid: 51ed86f08f37620fea62ef88f3a1c2cd, type: 2}

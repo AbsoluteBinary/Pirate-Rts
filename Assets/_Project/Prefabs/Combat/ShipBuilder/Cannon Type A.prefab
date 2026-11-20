@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3489733814368105660}
-  m_Layer: 12
+  m_Layer: 0
   m_Name: BarrelAimPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 2775517800710032878}
   - component: {fileID: 1026155112943643503}
   - component: {fileID: 7856504551840525872}
-  m_Layer: 12
+  m_Layer: 0
   m_Name: Barrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160,7 +160,7 @@ GameObject:
   - component: {fileID: 3098429146717671239}
   - component: {fileID: 8006354140141429242}
   - component: {fileID: 1267505223608453323}
-  m_Layer: 12
+  m_Layer: 0
   m_Name: Post
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -272,7 +272,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1198929442787816624}
-  m_Layer: 12
+  m_Layer: 0
   m_Name: BulletDirection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -305,10 +305,8 @@ GameObject:
   - component: {fileID: 8640407037228946320}
   - component: {fileID: 8974280899978295793}
   - component: {fileID: 8483663076243129898}
-  - component: {fileID: 6535511051613102406}
   - component: {fileID: 4182599926503397050}
-  - component: {fileID: 4923609374617368254}
-  m_Layer: 12
+  m_Layer: 0
   m_Name: Cannon Type A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -388,23 +386,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6535511051613102406
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5236433646831339393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2fe8fa6c8c4b6f5bb903a2048a14a6c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.PlayerShip_Movement.Combat.Turret
-  barrelPivot: {fileID: 3489733814368105660}
-  muzzleTip: {fileID: 6125512239603766355}
-  turretVFX: {fileID: 4182599926503397050}
-  targetUpdateInterval: 1.5
-  data: {fileID: 11400000, guid: 14a18a8ead078b97c9395f4ff5ac0687, type: 2}
 --- !u!114 &4182599926503397050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -417,20 +398,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0527765c9f624d079491d763b58e3ad9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Turrets.TurretVFX
---- !u!114 &4923609374617368254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5236433646831339393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 513fa09d37b47af2b83137f17d2c099e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.LevelEditor.PlaceableObject
-  sizeInCells: {x: 2, y: 2}
-  requiresLandTile: 1
 --- !u!1 &5762964573608840380
 GameObject:
   m_ObjectHideFlags: 0
@@ -441,7 +408,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6125512239603766355}
   - component: {fileID: 7659141518151230776}
-  m_Layer: 12
+  m_Layer: 0
   m_Name: Tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
