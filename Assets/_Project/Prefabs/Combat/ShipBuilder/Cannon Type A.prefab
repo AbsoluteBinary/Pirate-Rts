@@ -306,6 +306,8 @@ GameObject:
   - component: {fileID: 8974280899978295793}
   - component: {fileID: 8483663076243129898}
   - component: {fileID: 4182599926503397050}
+  - component: {fileID: 6758165565110282712}
+  - component: {fileID: 7344981794610541873}
   m_Layer: 0
   m_Name: Cannon Type A
   m_TagString: Untagged
@@ -398,6 +400,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0527765c9f624d079491d763b58e3ad9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Turrets.TurretVFX
+--- !u!114 &6758165565110282712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5236433646831339393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c23ce8623456485ba903116d5629d00a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Weapons.NearestOppositeTargeting
+--- !u!114 &7344981794610541873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5236433646831339393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8503b2b0b12940b0a37a57af693260ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Weapons.WeaponAim
+  barrelPivot: {fileID: 3489733814368105660}
+  muzzle: {fileID: 6125512239603766355}
+  loadedVariant: {fileID: 11400000, guid: 51ed86f08f37620fea62ef88f3a1c2cd, type: 2}
+  alignDegrees: 8
+  targetInterval: 0.25
 --- !u!1 &5762964573608840380
 GameObject:
   m_ObjectHideFlags: 0
