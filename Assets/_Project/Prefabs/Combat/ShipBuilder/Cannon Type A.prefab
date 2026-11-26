@@ -427,8 +427,13 @@ MonoBehaviour:
   barrelPivot: {fileID: 3489733814368105660}
   muzzle: {fileID: 6125512239603766355}
   loadedVariant: {fileID: 11400000, guid: 51ed86f08f37620fea62ef88f3a1c2cd, type: 2}
-  alignDegrees: 15
   targetInterval: 0.25
+  alignDegrees: 15
+  aimHold: 0.4
+  recoilPiece: {fileID: 1572617641094228219}
+  recoilDistance: 0.2
+  recoilReturn: 0.25
+  recoilAxis: {x: 0, y: 0, z: -1}
 --- !u!1 &5762964573608840380
 GameObject:
   m_ObjectHideFlags: 0
