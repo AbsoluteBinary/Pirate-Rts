@@ -243,9 +243,11 @@ GameObject:
   - component: {fileID: 4928512912706217630}
   - component: {fileID: 1854264259996111346}
   - component: {fileID: 4614890114588200914}
-  - component: {fileID: 2523995453141049438}
   - component: {fileID: 4661466480729388648}
   - component: {fileID: 8273645190837465123}
+  - component: {fileID: 6562985781542835725}
+  - component: {fileID: 1158193516892525623}
+  - component: {fileID: 5589736588993149250}
   m_Layer: 12
   m_Name: Turret
   m_TagString: Untagged
@@ -347,23 +349,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2523995453141049438
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5831220954132295707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2fe8fa6c8c4b6f5bb903a2048a14a6c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.PlayerShip_Movement.Combat.Turret
-  barrelPivot: {fileID: 6993582587996254776}
-  muzzleTip: {fileID: 7292200459672543530}
-  turretVFX: {fileID: 4661466480729388648}
-  targetUpdateInterval: 1.5
-  data: {fileID: 11400000, guid: 14a18a8ead078b97c9395f4ff5ac0687, type: 2}
 --- !u!114 &4661466480729388648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -390,6 +375,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.LevelEditor.PlaceableObject
   sizeInCells: {x: 2, y: 2}
   requiresLandTile: 1
+--- !u!114 &6562985781542835725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831220954132295707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61ef1f8c6be3437ab7505cf5b1b2483c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.ShipID
+  side: 1
+--- !u!114 &1158193516892525623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831220954132295707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e289130af0cb5104a93203a0f69bde0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Health
+  destructionVFX: {fileID: 0}
+  destructionSound: {fileID: 0}
+  destructionDelay: 0.8
+  maxHealth: 100
+  OnPlayerDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  shipVFX: {fileID: 0}
+--- !u!114 &5589736588993149250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831220954132295707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8503b2b0b12940b0a37a57af693260ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Weapons.WeaponAim
+  barrelPivot: {fileID: 6993582587996254776}
+  muzzle: {fileID: 827336744711439891}
+  loadedVariant: {fileID: 11400000, guid: 51ed86f08f37620fea62ef88f3a1c2cd, type: 2}
+  alignDegrees: 8
+  targetInterval: 0.25
 --- !u!1 &7236898607231355145
 GameObject:
   m_ObjectHideFlags: 0

@@ -427,7 +427,7 @@ MonoBehaviour:
   barrelPivot: {fileID: 3489733814368105660}
   muzzle: {fileID: 6125512239603766355}
   loadedVariant: {fileID: 11400000, guid: 51ed86f08f37620fea62ef88f3a1c2cd, type: 2}
-  alignDegrees: 8
+  alignDegrees: 15
   targetInterval: 0.25
 --- !u!1 &5762964573608840380
 GameObject:

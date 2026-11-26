@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Weapons.Data.ShipWeaponData
   fireRate: 1
   baseDamage: 1
-  range: 25
-  bulletSpeed: 2
+  range: 15
+  bulletSpeed: 40
   spread: 0
-  rotationSpeed: 4
+  rotationSpeed: 90
   acceptedAmmoType: {fileID: 11400000, guid: 4693f9c7a3110e1d282aaf222fb271e7, type: 2}
   magazineCapacity: 25
-  reloadTime: 3
+  reloadTime: 4
   erosionDamage: 0

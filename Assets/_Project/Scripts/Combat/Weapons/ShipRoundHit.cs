@@ -18,23 +18,23 @@ namespace _Project.Scripts.Combat.Weapons
             spent = false;
         }
 
-        private void OnTriggerEnter(Collider other)
+        public bool TryHit(Collider other)
         {
             if (spent || other == null || owner == null)
-                return;
+                return false;
 
             if (other.transform.IsChildOf(owner.transform.root))
-                return;
+                return false;
 
             Health health = other.GetComponentInParent<Health>();
             if (health == null)
-                return;
+                return false;
 
             ShipID otherId = health.GetComponent<ShipID>();
             if (otherId == null)
                 otherId = health.GetComponentInParent<ShipID>();
             if (otherId == null || otherId.Side == owner.Side)
-                return;
+                return false;
 
             spent = true;
             health.TakeDamage(damage);
@@ -42,6 +42,13 @@ namespace _Project.Scripts.Combat.Weapons
             ShipRound round = GetComponent<ShipRound>();
             if (round != null)
                 round.ReturnToPool();
+
+            return true;
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            TryHit(other);
         }
     }
 }

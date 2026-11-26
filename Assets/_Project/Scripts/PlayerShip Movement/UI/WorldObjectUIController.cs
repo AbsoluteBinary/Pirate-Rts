@@ -55,7 +55,10 @@ namespace _Project.Scripts.PlayerShip_Movement.UI
 
         private void OnUIReady(PanelRenderer renderer, VisualElement root)
         {
-            buttonElement = root.Q<VisualElement>(buttonElementName);
+            buttonElement = root.Q<Button>(buttonElementName);
+            if (buttonElement == null)
+                buttonElement = root.Q<Button>();
+
             if (buttonElement == null)
             {
                 Debug.LogError($"[WorldObjectUI] '{buttonElementName}' not found.", this);
@@ -68,8 +71,22 @@ namespace _Project.Scripts.PlayerShip_Movement.UI
                 return;
             }
 
+            VisualElement pointer = root.Q<VisualElement>("Pointer");
+            if (pointer != null)
+                pointer.pickingMode = PickingMode.Ignore;
+
+            buttonElement.pickingMode = PickingMode.Position;
+            buttonElement.UnregisterCallback<ClickEvent>(OnButtonClicked);
+            buttonElement.RegisterCallback<ClickEvent>(OnButtonClicked);
+
             buttonElement.style.display = DisplayStyle.None;
             buttonElement.style.opacity = 0f;
+        }
+
+        private void OnButtonClicked(ClickEvent evt)
+        {
+            Debug.Log($"[WorldObjectUI] Button clicked on {name}.", this);
+            evt.StopPropagation();
         }
 
         private void SetupInput()

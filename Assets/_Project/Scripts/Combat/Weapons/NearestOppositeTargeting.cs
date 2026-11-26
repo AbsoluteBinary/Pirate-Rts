@@ -41,6 +41,8 @@ namespace _Project.Scripts.Combat.Weapons
                 Health health = hit.GetComponentInParent<Health>();
                 if (health == null)
                     continue;
+                if (health.IsDead)
+                    continue;
 
                 ShipID other = health.GetComponent<ShipID>();
                 if (other == null)

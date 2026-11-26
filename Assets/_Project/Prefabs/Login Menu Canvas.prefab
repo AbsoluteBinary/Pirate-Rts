@@ -48,12 +48,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e28178ae308b4b4c855d10f7de9d030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BootSplashIMGUI
-  backgroundSprite: {fileID: 21300000, guid: 59da25cc8872f164da4db6b05ad99d57, type: 3}
+  backgroundSprite: {fileID: 0}
   logoSprite: {fileID: 21300000, guid: c8719aeaccf916c0186b6c0fdcc48185, type: 3}
   backgroundFallback: {r: 0, g: 0, b: 0, a: 1}
   minDisplayTime: 15
   fadeOutDuration: 1.2
   delayBeforeLoginFadeIn: 0.6
+  inputActions: {fileID: 0}
 --- !u!1 &1582300547802979113
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,6 +114,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0

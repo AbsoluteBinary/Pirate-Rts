@@ -52,6 +52,9 @@ namespace _Project.Scripts.Editor
                     continue;
                 }
 
+                for (int c = hardpoint.childCount - 1; c >= 0; c--)
+                    Object.DestroyImmediate(hardpoint.GetChild(c).gameObject);
+
                 var weaponInstance = (GameObject)PrefabUtility.InstantiatePrefab(weapon.weaponPrefab);
                 weaponInstance.transform.SetParent(hardpoint, false);
                 weaponInstance.transform.localPosition = Vector3.zero;
@@ -64,6 +67,16 @@ namespace _Project.Scripts.Editor
                 Directory.CreateDirectory(BuiltFolder);
 
             string path = $"{BuiltFolder}/{shipName}_{saveId}.prefab";
+
+            string sourcePath = AssetDatabase.GetAssetPath(hull.combatPrefab).Replace('\\', '/');
+            string outputPath = path.Replace('\\', '/');
+            if (outputPath == sourcePath || !outputPath.StartsWith(BuiltFolder + "/"))
+            {
+                Debug.LogError($"[ShipBaker] Refusing to save '{outputPath}'. Output must be under {BuiltFolder}/ and must not be the source hull '{sourcePath}'.");
+                Object.DestroyImmediate(hullInstance);
+                return null;
+            }
+
             var saved = PrefabUtility.SaveAsPrefabAsset(hullInstance, path);
 
             Object.DestroyImmediate(hullInstance);

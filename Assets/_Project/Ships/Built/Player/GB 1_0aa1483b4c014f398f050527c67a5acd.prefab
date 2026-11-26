@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &3675628890349549969
+--- !u!1001 &3210993828489726351
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -50,40 +50,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3138313781745287609, guid: 3536a465203aa1704835b1fd69ea7654, type: 3}
       propertyPath: m_Name
-      value: GunBoat Bake 03_8a4118acf4f04a929d64f9d6442c6702
+      value: GB 1_0aa1483b4c014f398f050527c67a5acd
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8051572810983647323, guid: 3536a465203aa1704835b1fd69ea7654, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3161734852464423292}
+      addedObject: {fileID: 1239938415865954070}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3536a465203aa1704835b1fd69ea7654, type: 3}
---- !u!4 &6682950216308298186 stripped
+--- !u!4 &4842305351913415124 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8051572810983647323, guid: 3536a465203aa1704835b1fd69ea7654, type: 3}
-  m_PrefabInstance: {fileID: 3675628890349549969}
+  m_PrefabInstance: {fileID: 3210993828489726351}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &6631648802493965036
+--- !u!1001 &7412292770114432134
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 6682950216308298186}
+    m_TransformParent: {fileID: 4842305351913415124}
     m_Modifications:
-    - target: {fileID: 1267505223608453323, guid: c3c5fafa6ee79e1bfa9daea1b91eff6d, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5236433646831339393, guid: c3c5fafa6ee79e1bfa9daea1b91eff6d, type: 3}
       propertyPath: m_Name
       value: Weapon_0_Cannon
-      objectReference: {fileID: 0}
-    - target: {fileID: 7856504551840525872, guid: c3c5fafa6ee79e1bfa9daea1b91eff6d, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8640407037228946320, guid: c3c5fafa6ee79e1bfa9daea1b91eff6d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -130,8 +122,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c3c5fafa6ee79e1bfa9daea1b91eff6d, type: 3}
---- !u!4 &3161734852464423292 stripped
+--- !u!4 &1239938415865954070 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8640407037228946320, guid: c3c5fafa6ee79e1bfa9daea1b91eff6d, type: 3}
-  m_PrefabInstance: {fileID: 6631648802493965036}
+  m_PrefabInstance: {fileID: 7412292770114432134}
   m_PrefabAsset: {fileID: 0}

@@ -14,25 +14,37 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3bb0a61a-6d6f-4129-aeda-3353e8aabbb8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/NearestOppositeTargeting.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/NearestOppositeTargeting.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRound.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRound.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRoundHit.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRoundHit.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRoundPool.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRoundPool.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/WeaponAim.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/WeaponAim.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Pirate-Rts-Repo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Pirate-Rts-Repo/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Group 3/CombatScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Group 3/CombatScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/Bullet.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/Bullet.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/Combat/Player/GunBoat SWD.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ScriptableObjects/Combat/Player/GunBoat SWD.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/Builder/Turret.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/Builder/Turret.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/ShipBuilder/Cannon Type A.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/ShipBuilder/Cannon Type A.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 01_070e001fc40b43c5953532b73bd515cf.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 01_070e001fc40b43c5953532b73bd515cf.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Prefabs/Login Menu Canvas.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Prefabs/Login Menu Canvas.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Prefabs/navalFleetShipA002_3DModel.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Prefabs/navalFleetShipA002_3DModel.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/NearestOppositeTargeting.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/NearestOppositeTargeting.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRound.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRound.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRoundHit.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRoundHit.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/WeaponAim.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/WeaponAim.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Harbour/ShipBuilder/ShipBaker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Harbour/ShipBuilder/ShipBaker.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 01_070e001fc40b43c5953532b73bd515cf.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 01_070e001fc40b43c5953532b73bd515cf.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 02_2dfdd8243408418888309bc3b5e7b463.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 02_2dfdd8243408418888309bc3b5e7b463.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 03_8a4118acf4f04a929d64f9d6442c6702.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 03_8a4118acf4f04a929d64f9d6442c6702.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 04_946384e04eb64ad3b345c0aa25234808.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat Bake 04_946384e04eb64ad3b345c0aa25234808.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat bake 0_27d6671b0525479fb5a65bd4d7450491.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Built/Player/GunBoat bake 0_27d6671b0525479fb5a65bd4d7450491.prefab.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/_Project/Ships/Hulls/Player Hulls Standard/Light/GunBoat Hull_0.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Ships/Hulls/Player Hulls Standard/Light/GunBoat Hull_0.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectAuditorSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectAuditorSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectVersion.txt" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectVersion.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/HierarchyWindow.settings" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/HierarchyWindow.settings" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/default-6000.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/default-6000.dwlt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/Search.settings" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Search.settings" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -159,61 +171,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4718287109992558" />
-      <entry key="MS500" value="2.7852817958042033" />
-      <entry key="S2" value="4.6939409533336125" />
-      <entry key="S5" value="5.414274072308866" />
-      <entry key="S10" value="5.695328264300716" />
-      <entry key="S30" value="5.895826433852836" />
-      <entry key="S60" value="5.974086003002427" />
-      <entry key="M2" value="6.399412202032611" />
-      <entry key="M5" value="9.063502052302361" />
-      <entry key="M10" value="12.592133819241617" />
-      <entry key="M15" value="14.61974257090645" />
-      <entry key="M30" value="17.444308617939978" />
-      <entry key="H1" value="20.639384151162695" />
-      <entry key="H2" value="27.306548636681775" />
-      <entry key="H4" value="39.86002751794146" />
-      <entry key="D1" value="222.57280871457846" />
-      <entry key="W1" value="673.9090732323216" />
+      <entry key="MS100" value="2.4856568295665422E-33" />
+      <entry key="MS500" value="3.0136182271309055E-7" />
+      <entry key="S2" value="0.023429987585449178" />
+      <entry key="S5" value="0.22281218352242455" />
+      <entry key="S10" value="0.48163366691985476" />
+      <entry key="S30" value="1.4807613489646558" />
+      <entry key="S60" value="2.9440396614067006" />
+      <entry key="M2" value="4.698698863844347" />
+      <entry key="M5" value="8.301588093605451" />
+      <entry key="M10" value="12.308798650278646" />
+      <entry key="M15" value="14.610403774396556" />
+      <entry key="M30" value="17.83234102515436" />
+      <entry key="H1" value="21.27454794926163" />
+      <entry key="H2" value="28.064475965990592" />
+      <entry key="H4" value="40.683197353125195" />
+      <entry key="D1" value="223.4083378615124" />
+      <entry key="W1" value="674.8379348635145" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="2.1006989513237006E-160" />
-      <entry key="S60" value="1.5916530580316678E-80" />
-      <entry key="M2" value="1.8027271181330717E-40" />
-      <entry key="M5" value="2.598581114435233E-16" />
-      <entry key="M10" value="3.1597058512820706E-8" />
-      <entry key="M15" value="1.579429580660616E-5" />
-      <entry key="M30" value="0.007936177625060771" />
-      <entry key="H1" value="0.1813534144388962" />
-      <entry key="H2" value="0.9340686328269057" />
-      <entry key="H4" value="2.606153829056903" />
-      <entry key="D1" value="31.50914878762397" />
-      <entry key="W1" value="102.76823082129737" />
+      <entry key="MS100" value="1.0000003588787907" />
+      <entry key="MS500" value="1.051403129294529" />
+      <entry key="S2" value="1.476153948039167" />
+      <entry key="S5" value="1.7431884572770775" />
+      <entry key="S10" value="1.862083787851899" />
+      <entry key="S30" value="1.9517359902798863" />
+      <entry key="S60" value="1.975569572239667" />
+      <entry key="M2" value="1.9877092549124296" />
+      <entry key="M5" value="1.9950654546905522" />
+      <entry key="M10" value="1.9975297045032048" />
+      <entry key="M15" value="1.998367151436526" />
+      <entry key="M30" value="2.006835540095598" />
+      <entry key="H1" value="2.1777538443774516" />
+      <entry key="H2" value="2.9256176655972483" />
+      <entry key="H4" value="4.594523232377956" />
+      <entry key="D1" value="33.48586013090509" />
+      <entry key="W1" value="104.75738196567505" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3112807586309663" />
-      <entry key="MS500" value="2.72541225195259" />
-      <entry key="S2" value="4.6693717331337705" />
-      <entry key="S5" value="5.402987566638331" />
-      <entry key="S10" value="5.689399685346932" />
-      <entry key="S30" value="5.8937810661946815" />
-      <entry key="S60" value="5.972927402299545" />
-      <entry key="M2" value="6.397809273738146" />
-      <entry key="M5" value="9.059812191478615" />
-      <entry key="M10" value="12.588133477226544" />
-      <entry key="M15" value="14.616247421389618" />
-      <entry key="M30" value="17.44986296201609" />
-      <entry key="H1" value="20.818900759414475" />
-      <entry key="H2" value="28.23869702293857" />
-      <entry key="H4" value="42.46406484111394" />
-      <entry key="D1" value="254.0787310689891" />
-      <entry key="W1" value="776.6759862594467" />
+      <entry key="MS100" value="5.290839538911914E-7" />
+      <entry key="MS500" value="0.05582225050965038" />
+      <entry key="S2" value="0.6344756157595777" />
+      <entry key="S5" value="1.4013220210539588" />
+      <entry key="S10" value="1.9992989174843567" />
+      <entry key="S30" value="3.2994982400098385" />
+      <entry key="S60" value="4.850251347320111" />
+      <entry key="M2" value="6.650313476856829" />
+      <entry key="M5" value="10.279444094126978" />
+      <entry key="M10" value="14.295590381971527" />
+      <entry key="M15" value="16.600733248406097" />
+      <entry key="M30" value="19.834491032353643" />
+      <entry key="H1" value="23.44930314458602" />
+      <entry key="H2" value="30.987593076058225" />
+      <entry key="H4" value="45.27531476310053" />
+      <entry key="D1" value="256.89092415562305" />
+      <entry key="W1" value="779.5939920615764" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -286,7 +298,7 @@
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="$PROJECT_DIR$/../../Unity-Editor/6000.6.8f1/Editor/Unity" />
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../../Unity-Editor/6000.6.10f1/Editor/Unity" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath $PROJECT_DIR$ -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -296,7 +308,7 @@
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="$PROJECT_DIR$/../../Unity-Editor/6000.6.8f1/Editor/Unity" />
+      <option name="EXE_PATH" value="$PROJECT_DIR$/../../Unity-Editor/6000.6.10f1/Editor/Unity" />
       <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath $PROJECT_DIR$ -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="PASS_PARENT_ENVS" value="1" />
