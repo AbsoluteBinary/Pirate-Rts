@@ -248,6 +248,8 @@ GameObject:
   - component: {fileID: 6562985781542835725}
   - component: {fileID: 1158193516892525623}
   - component: {fileID: 5589736588993149250}
+  - component: {fileID: 4738922155218786289}
+  - component: {fileID: 778553998928042158}
   m_Layer: 12
   m_Name: Turret
   m_TagString: Untagged
@@ -429,8 +431,52 @@ MonoBehaviour:
   barrelPivot: {fileID: 6993582587996254776}
   muzzle: {fileID: 827336744711439891}
   loadedVariant: {fileID: 11400000, guid: 51ed86f08f37620fea62ef88f3a1c2cd, type: 2}
-  alignDegrees: 8
   targetInterval: 0.25
+  alignDegrees: 8
+  aimHold: 0.4
+  recoilPiece: {fileID: 0}
+  recoilDistance: 0.2
+  recoilReturn: 0.25
+  recoilAxis: {x: 0, y: 0, z: -1}
+--- !u!114 &4738922155218786289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831220954132295707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28699f2a82fc4435b1ff8c62d6495e4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Weapons.TurretMount
+  weapon: {fileID: 11400000, guid: 871f0c867e0c876cb84a01764341e7bc, type: 2}
+  wallet: {fileID: 778553998928042158}
+  loadedVariant: {fileID: 11400000, guid: 51ed86f08f37620fea62ef88f3a1c2cd, type: 2}
+  barrelPivot: {fileID: 6993582587996254776}
+  muzzle: {fileID: 827336744711439891}
+  alignDegrees: 3
+  aimHold: 0.4
+  targetInterval: 0.25
+  recoilPiece: {fileID: 472723425044952734}
+  recoilDistance: 0.2
+  recoilReturn: 0.25
+  recoilAxis: {x: 0, y: 0, z: -1}
+--- !u!114 &778553998928042158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831220954132295707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a639c9f116c4e968b4f4c4c7d8dc5d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Weapons.AmmoWallet
+  stacks:
+  - type: {fileID: 11400000, guid: 4693f9c7a3110e1d282aaf222fb271e7, type: 2}
+    count: 10000
 --- !u!1 &7236898607231355145
 GameObject:
   m_ObjectHideFlags: 0

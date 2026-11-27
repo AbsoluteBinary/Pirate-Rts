@@ -14,11 +14,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3bb0a61a-6d6f-4129-aeda-3353e8aabbb8" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/BulletDamage.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/BulletPoolManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/BulletSelfDestruct.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/TurretWeaponData.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/TurretMount.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/TurretMount.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Pirate-Rts-Repo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Pirate-Rts-Repo/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/ShipBuilder/Cannon Type A.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/ShipBuilder/Cannon Type A.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/WeaponAim.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/WeaponAim.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/EditorUserSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/Combat/Turret Data/Turret01.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/Combat/Turret Data/Turret01.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/ScriptableObjects/HarbourBuilding/PlacementInventory/TurretInventory.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/ScriptableObjects/HarbourBuilding/PlacementInventory/TurretInventory.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/Builder/Turret.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Prefabs/Combat/Builder/Turret.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Data/TurretWeaponData.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Data/TurretWeaponData.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/TurretWeaponData.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Managers/BulletPoolManager.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Managers/BulletPoolManager.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/BulletPoolManager.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Managers/NavalCombatManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Managers/NavalCombatManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Projectiles/BulletDamage.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Projectiles/BulletDamage.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/BulletDamage.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Projectiles/BulletSelfDestruct.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Projectiles/BulletSelfDestruct.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/BulletSelfDestruct.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/Turret.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/Turret.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/TurretVFX.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Turrets/TurretVFX.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/default-6000.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/default-6000.dwlt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,6 +91,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRound.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRoundHit.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/ShipRoundPool.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/TurretMount.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/WeaponAim.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/Combat/Weapons/WeaponMount.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/EventBus/EventBinding.cs" root0="FORCE_HIGHLIGHTING" />
@@ -136,7 +155,6 @@
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/Test Scripts/CombatSceneManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/UI/Combat/CombatHUDGeneric.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/_Project/Scripts/UI/WorldMap/HUDInteractions/WorldHUD.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@94ee9226e1b5/Shaders/SimpleLit.shader" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -145,61 +163,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="1.0781359386554334E-140" />
-      <entry key="S60" value="2.5121055500954038E-70" />
-      <entry key="M2" value="4.340349737685125E-35" />
-      <entry key="M5" value="8.042295494841115E-14" />
-      <entry key="M10" value="1.2115046632351338E-6" />
-      <entry key="M15" value="3.1145968024919225E-4" />
-      <entry key="M30" value="0.0823338015959732" />
-      <entry key="H1" value="1.445590363694797" />
-      <entry key="H2" value="7.315590531781293" />
-      <entry key="H4" value="20.771186413940427" />
-      <entry key="D1" value="199.72867233879097" />
-      <entry key="W1" value="664.1225203606718" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000002315432" />
+      <entry key="S2" value="1.0039008385394572" />
+      <entry key="S5" value="1.1087584951724208" />
+      <entry key="S10" value="1.329785529052475" />
+      <entry key="S30" value="1.690892585000225" />
+      <entry key="S60" value="1.8311995115795763" />
+      <entry key="M2" value="1.912020723044856" />
+      <entry key="M5" value="2.055329968560849" />
+      <entry key="M10" value="2.5868898821940234" />
+      <entry key="M15" value="3.1234933910175453" />
+      <entry key="M30" value="4.1616039186663425" />
+      <entry key="H1" value="5.878675015744191" />
+      <entry key="H2" value="11.383695059608817" />
+      <entry key="H4" value="24.456942530581777" />
+      <entry key="D1" value="202.3157484566603" />
+      <entry key="W1" value="668.5070024910535" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.0000000000000193" />
-      <entry key="M10" value="1.0000001966086716" />
-      <entry key="M15" value="1.0000426005197132" />
-      <entry key="M30" value="1.0092657716090616" />
-      <entry key="H1" value="1.147976820914806" />
-      <entry key="H2" value="1.7626232151988757" />
-      <entry key="H4" value="3.345776751874976" />
-      <entry key="D1" value="30.936601516698875" />
-      <entry key="W1" value="104.09399182116302" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.0927208929866773E-252" />
+      <entry key="S5" value="2.129533733681431E-101" />
+      <entry key="S10" value="4.6146871331452423E-51" />
+      <entry key="S30" value="1.66493123886743E-17" />
+      <entry key="S60" value="4.104697861982496E-9" />
+      <entry key="M2" value="6.88181527522175E-5" />
+      <entry key="M5" value="0.02853878999692419" />
+      <entry key="M10" value="0.23174905121806483" />
+      <entry key="M15" value="0.4719978776160272" />
+      <entry key="M30" value="0.9721895244464803" />
+      <entry key="H1" value="1.4886753137675828" />
+      <entry key="H2" value="2.289194310017496" />
+      <entry key="H4" value="3.944557008417288" />
+      <entry key="D1" value="31.402731563498204" />
+      <entry key="W1" value="104.84003898271055" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="4.3458563098055126E-5" />
-      <entry key="MS500" value="0.13415753579918166" />
-      <entry key="S2" value="0.605206756945785" />
-      <entry key="S5" value="0.8180154517185872" />
-      <entry key="S10" value="0.9044420665352686" />
-      <entry key="S30" value="0.9670752110671615" />
-      <entry key="S60" value="0.9833998225885348" />
-      <entry key="M2" value="0.9916651766541642" />
-      <entry key="M5" value="0.9966576970892598" />
-      <entry key="M10" value="0.9983288568889888" />
-      <entry key="M15" value="0.9992385443543123" />
-      <entry key="M30" value="1.0910201117683447" />
-      <entry key="H1" value="2.5930844757189844" />
-      <entry key="H2" value="9.077422438928131" />
-      <entry key="H4" value="24.115665105213218" />
-      <entry key="D1" value="230.66233539709285" />
-      <entry key="W1" value="768.2152067888811" />
+      <entry key="MS100" value="2.8232421102195974E-9" />
+      <entry key="MS500" value="0.019505164830343532" />
+      <entry key="S2" value="0.37510443284246886" />
+      <entry key="S5" value="0.7465741920812968" />
+      <entry key="S10" value="1.0896815727025206" />
+      <entry key="S30" value="1.5815164364831193" />
+      <entry key="S60" value="1.7708596908554133" />
+      <entry key="M2" value="1.880292143246806" />
+      <entry key="M5" value="2.0702285672741274" />
+      <entry key="M10" value="2.8102491371644436" />
+      <entry key="M15" value="3.5888120452523524" />
+      <entry key="M30" value="5.129404141168947" />
+      <entry key="H1" value="7.364605220117551" />
+      <entry key="H2" value="13.670918978389777" />
+      <entry key="H4" value="28.399632938032457" />
+      <entry key="D1" value="233.71547056232714" />
+      <entry key="W1" value="773.345721914735" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">

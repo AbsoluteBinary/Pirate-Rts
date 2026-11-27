@@ -102,10 +102,11 @@ namespace _Project.Scripts.Combat.Managers
         {
             if (turrets == null) return;
 
-            foreach (var turret in turrets)
-            {
-                turret?.Update();        // Let each turret manage itself
-            }
+            // Temporarily commented out to avoid errors since Turret class is empty
+            // foreach (var turret in turrets)
+            // {
+            //     turret?.Update();        // Let each turret manage itself
+            // }
         }
 
         /// <summary>
