@@ -1849,7 +1849,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c189d41a3004094eb998522234a88326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Managers.BulletPoolManager
-  showDebugLogs: 0
 --- !u!1001 &195520436
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13516,6 +13515,7 @@ GameObject:
   - component: {fileID: 1703750331}
   - component: {fileID: 1703750330}
   - component: {fileID: 1703750332}
+  - component: {fileID: 1703750333}
   m_Layer: 0
   m_Name: Combat Manager
   m_TagString: Untagged
@@ -13538,8 +13538,6 @@ MonoBehaviour:
   player: {fileID: 4951540842648258, guid: ab8c617e32e33544cbb93197d386ab83, type: 3}
   shipGameObject: {fileID: 1884542730150578, guid: ab8c617e32e33544cbb93197d386ab83, type: 3}
   playerHealth: {fileID: -309119683868785225, guid: ab8c617e32e33544cbb93197d386ab83, type: 3}
-  turrets:
-  - {fileID: 0}
   turretWeaponData:
   - {fileID: 11400000, guid: 14a18a8ead078b97c9395f4ff5ac0687, type: 2}
   showDebugLogs: 0
@@ -13631,6 +13629,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.CombatTargetContext
   catalog: {fileID: 11400000, guid: 8487008d81bd7bedf85bb5bd6b435691, type: 2}
+--- !u!114 &1703750333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703750324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4fd80277088470289ecc229bc99aa7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.TargetGovernor
+  context: {fileID: 1703750332}
+  walls:
+  - {fileID: 0}
+  turrets: []
+  stores: []
 --- !u!1001 &1723487139
 PrefabInstance:
   m_ObjectHideFlags: 0

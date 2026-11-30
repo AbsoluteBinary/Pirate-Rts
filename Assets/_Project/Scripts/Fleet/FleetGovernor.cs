@@ -7,6 +7,7 @@ using _Project.Scripts.PlayerShip_Movement;
 using _Project.Scripts.PlayerShip_Movement.Combat;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using _Project.Scripts.Fleet.Targets;
 
 namespace _Project.Scripts.Fleet
 {
@@ -35,6 +36,7 @@ namespace _Project.Scripts.Fleet
             Instance = this;
             DontDestroyOnLoad(gameObject);
             SceneManager.sceneLoaded += OnSceneLoaded;
+            SceneManager.sceneUnloaded += OnSceneUnloaded;
         }
 
         private void Start()
@@ -45,6 +47,7 @@ namespace _Project.Scripts.Fleet
         private void OnDestroy()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneUnloaded -= OnSceneUnloaded;
             if (Instance == this)
                 Instance = null;
         }
@@ -81,6 +84,123 @@ namespace _Project.Scripts.Fleet
             WriteActiveFleet();
             Debug.Log($"<color=cyan>[Governor] Holding '{FleetName}' ({_ships.Count} ship(s))</color>");
         }
+        
+        #region TargetHold
+        
+        private readonly Dictionary<string, TargetHold> _holds = new Dictionary<string, TargetHold>();
+
+        private void Update()
+        {
+            TickHolds();
+        }
+        
+        private string _damagedTargetId;
+
+        public void NoteHoldDamaged(string targetId)
+        {
+            if (string.IsNullOrEmpty(targetId) || !_holds.ContainsKey(targetId))
+                return;
+
+            _damagedTargetId = targetId;
+        }
+
+        private void OnSceneUnloaded(Scene scene)
+        {
+            if (scene.name != "CombatScene" || string.IsNullOrEmpty(_damagedTargetId))
+                return;
+
+            if (_holds.TryGetValue(_damagedTargetId, out TargetHold hold)
+                && hold.amount < hold.fullAmount
+                && hold.replenishRemaining <= 0f)
+            {
+                hold.replenishRemaining = hold.replenishDuration;
+            }
+
+            _damagedTargetId = null;
+        }
+
+        public TargetHold GetHold(TargetDefinition definition)
+        {
+            if (definition == null || string.IsNullOrEmpty(definition.id))
+                return null;
+
+            if (_holds.TryGetValue(definition.id, out TargetHold hold))
+                return hold;
+
+            hold = new TargetHold
+            {
+                targetId = definition.id,
+                resourceName = definition.resourceName,
+                amount = definition.resourceAmount,
+                fullAmount = definition.resourceAmount,
+                replenishDuration = definition.replenishDuration,
+                replenishRemaining = 0f
+            };
+
+            _holds.Add(definition.id, hold);
+            return hold;
+        }
+
+        public void SetHoldAmount(string targetId, float amount)
+        {
+            if (string.IsNullOrEmpty(targetId) || !_holds.TryGetValue(targetId, out TargetHold hold))
+                return;
+
+            hold.amount = Mathf.Clamp(amount, 0f, hold.fullAmount);
+        }
+
+        private void TickHolds()
+        {
+            foreach (TargetHold hold in _holds.Values)
+            {
+                if (hold.replenishRemaining <= 0f)
+                    continue;
+
+                hold.replenishRemaining -= Time.deltaTime;
+                if (hold.replenishRemaining > 0f)
+                    continue;
+
+                hold.replenishRemaining = 0f;
+                hold.amount = hold.fullAmount;
+                
+                if (hold.repairRemainingA > 0f)
+                {
+                    hold.repairRemainingA -= Time.deltaTime;
+                    if (hold.repairRemainingA < 0f)
+                        hold.repairRemainingA = 0f;
+                }
+
+                if (hold.repairRemainingB > 0f)
+                {
+                    hold.repairRemainingB -= Time.deltaTime;
+                    if (hold.repairRemainingB < 0f)
+                        hold.repairRemainingB = 0f;
+                }
+
+                if (hold.repairRemainingC > 0f)
+                {
+                    hold.repairRemainingC -= Time.deltaTime;
+                    if (hold.repairRemainingC < 0f)
+                        hold.repairRemainingC = 0f;
+                }
+            }
+            
+        }
+        
+        public void BeginCategoryRepair(string targetId, BuildingCategory category, float duration)
+        {
+            if (string.IsNullOrEmpty(targetId) || duration <= 0f || !_holds.TryGetValue(targetId, out TargetHold hold))
+                return;
+
+            if (category == BuildingCategory.A && hold.repairRemainingA <= 0f)
+                hold.repairRemainingA = duration;
+            else if (category == BuildingCategory.B && hold.repairRemainingB <= 0f)
+                hold.repairRemainingB = duration;
+            else if (category == BuildingCategory.C && hold.repairRemainingC <= 0f)
+                hold.repairRemainingC = duration;
+        }
+        
+        #endregion
 
         public void AttachCombatBody(PlayerCombatMovementController body, bool isFlagship)
         {

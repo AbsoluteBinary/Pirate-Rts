@@ -15,6 +15,28 @@ namespace _Project.Scripts.Fleet
 
         private PlayerCombatMovementController _helm;
 
+        [ContextMenu("Log Hold")]
+        private void LogHold()
+        {
+            if (FleetGovernor.Instance == null || catalog == null)
+            {
+                Debug.LogWarning("[Hold] Governor or catalog is missing.", this);
+                return;
+            }
+
+            TargetDefinition definition = catalog.Get(targetId);
+            TargetHold hold = FleetGovernor.Instance.GetHold(definition);
+
+            if (hold == null)
+            {
+                Debug.LogWarning($"[Hold] No definition for {targetId}.", this);
+                return;
+            }
+
+            Debug.Log($"[Hold] {hold.targetId} | {hold.resourceName} | amount={hold.amount}/{hold.fullAmount} | refill={hold.replenishRemaining:0.0}s", this);
+        }
+        
+        
         public void OrderAttack()
         {
             if (TargetsFile.TryGet(targetId, out var record))

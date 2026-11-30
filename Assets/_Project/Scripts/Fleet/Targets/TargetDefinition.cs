@@ -17,5 +17,10 @@ namespace _Project.Scripts.Fleet.Targets
 
         [Tooltip("Which battle scene group this target opens")]
         public int combatSceneGroup = 3;
+        
+        [Header("Hold")]
+        public string resourceName;
+        public float resourceAmount = 100f;
+        public float replenishDuration = 60f;
     }
 }

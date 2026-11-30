@@ -17,5 +17,8 @@ MonoBehaviour:
   category: 0
   maxCondition: 10000
   combatSceneGroup: 3
+  resourceName: Iron Garrison Level 11
+  resourceAmount: 100
+  replenishDuration: 60
   resourceId: Iron
   fullAmount: 10000

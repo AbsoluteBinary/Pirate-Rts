@@ -33,11 +33,6 @@ namespace _Project.Scripts.Combat.Managers
 
         #region Inspector - Turrets
 
-        [Title("Turrets")]
-        [InfoBox("Assign all Turret components and their matching TurretWeaponData assets in the same order.")]
-        [PropertyTooltip("All Turret components that should be updated every frame")]
-        [SerializeField] private Turret[] turrets;
-
         [PropertyTooltip("TurretWeaponData for each turret (must match the order of the Turrets array)")]
         [SerializeField] private TurretWeaponData[] turretWeaponData;
 
@@ -63,11 +58,7 @@ namespace _Project.Scripts.Combat.Managers
             if (playerHealth != null)
                 playerHealth.OnPlayerDeath.AddListener(OnPlayerDestroyed);
         }
-
-        private void Update()
-        {
-            UpdateAllTurrets();
-        }
+        
         
         private void OnPlayerDestroyed()
         {
@@ -88,26 +79,11 @@ namespace _Project.Scripts.Combat.Managers
                 Debug.LogWarning("[NavalCombatManager] No Health component found on player!", this);
             }
 
-            // Auto-find turrets if none assigned
-            if (turrets == null || turrets.Length == 0)
-            {
-                turrets = GetComponentsInChildren<Turret>(true);
-                if (showDebugLogs)
-                    Debug.Log($"[NavalCombatManager] Auto-found {turrets.Length} turrets.");
-            }
+            
         }
 
         // ReSharper disable Unity.PerformanceAnalysis
-        private void UpdateAllTurrets()
-        {
-            if (turrets == null) return;
-
-            // Temporarily commented out to avoid errors since Turret class is empty
-            // foreach (var turret in turrets)
-            // {
-            //     turret?.Update();        // Let each turret manage itself
-            // }
-        }
+        
 
         /// <summary>
         /// Applies damage to the player through the Health component.
