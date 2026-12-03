@@ -19,6 +19,7 @@ namespace _Project.Scripts.Harbour.ShipBuilder
 
         [Header("Cached Stats")]
         public float totalWeight;
+        public float totalHealth;
         public int totalCost;
         public float totalPowerDraw;
         public float totalDamageOutput;
@@ -56,6 +57,7 @@ namespace _Project.Scripts.Harbour.ShipBuilder
         public void RecalculateStats()
         {
             totalWeight = 0;
+            totalHealth = hull != null ? hull.health : 0f;
             totalCost = 0;
             totalPowerDraw = 0;
             totalDamageOutput = 0;
@@ -72,8 +74,11 @@ namespace _Project.Scripts.Harbour.ShipBuilder
 
                 if (eq.module is WeaponData weapon)
                     totalDamageOutput += weapon.damage * weapon.fireRate;
+
+                if (eq.module is ArmourData armour)
+                    totalHealth += armour.health;
             }
-            
+
             var map = new Dictionary<string, int>();
             AddCosts(map, hull != null ? hull.resourceCosts : null);
             foreach (var eq in equippedSlots)

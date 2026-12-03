@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GunBoat SWD
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Weapons.Data.ShipWeaponData
   fireRate: 1
-  baseDamage: 1
+  baseDamage: 125
   range: 15
   bulletSpeed: 40
   spread: 0

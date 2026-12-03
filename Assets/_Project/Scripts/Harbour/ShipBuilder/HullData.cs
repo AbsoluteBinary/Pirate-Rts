@@ -25,6 +25,7 @@ namespace _Project.Scripts.Harbour.ShipBuilder
         
         [Header("Combat")]
         public GameObject combatPrefab;
+        public float health = 100f;
         
         public enum HullClass
         {

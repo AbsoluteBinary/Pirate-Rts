@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2744555209105663350}
   - component: {fileID: 2248320232102592432}
   - component: {fileID: 6141578265900748896}
+  - component: {fileID: 1714724098854412758}
   m_Layer: 0
   m_Name: Land Tile
   m_TagString: Untagged
@@ -116,6 +117,32 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1714724098854412758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219891228768175825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e289130af0cb5104a93203a0f69bde0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Health
+  destructionVFX: {fileID: 0}
+  destructionSound: {fileID: 0}
+  destructionDelay: 0.8
+  maxHealth: 100
+  OnPlayerDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  shipVFX: {fileID: 0}
 --- !u!1 &4053076828628556238
 GameObject:
   m_ObjectHideFlags: 0

@@ -1453,6 +1453,7 @@ namespace _Project.Scripts.Harbour.ShipBuilder
             _statsLabel.text =
                 $"Hull: {_currentHull?.hullName}\n" +
                 $"Weight: {_currentLoadout?.totalWeight:F1}\n" +
+                $"Health: {_currentLoadout?.totalHealth:F0}\n" +
                 $"Build Time: {m:00}:{s:00}";
         }
 

@@ -19,6 +19,8 @@ namespace _Project.Scripts.Combat.Weapons
             if (self == null)
                 return null;
 
+            // Opposite side only. A friend looks for a foe, a foe looks for a friend.
+            // This stops ships on the same side from targeting each other.
             ShipSide wanted = self.IsFriend ? ShipSide.Foe : ShipSide.Friend;
             Vector3 origin = mount.transform.position;
             float range = mount.Weapon.range;
@@ -27,6 +29,7 @@ namespace _Project.Scripts.Combat.Weapons
             Collider[] hits = Physics.OverlapSphere(origin, range, ~0, QueryTriggerInteraction.Collide);
 
             Transform best = null;
+            int bestPriority = int.MaxValue;
             float bestSq = rangeSq;
 
             for (int i = 0; i < hits.Length; i++)
@@ -39,9 +42,7 @@ namespace _Project.Scripts.Combat.Weapons
                     continue;
 
                 Health health = hit.GetComponentInParent<Health>();
-                if (health == null)
-                    continue;
-                if (health.IsDead)
+                if (health == null || health.IsDead)
                     continue;
 
                 ShipID other = health.GetComponent<ShipID>();
@@ -50,10 +51,18 @@ namespace _Project.Scripts.Combat.Weapons
                 if (other == null || other.Side != wanted)
                     continue;
 
+                // First in the enum is the highest priority. A smaller value wins.
+                int priority = (int)other.PriorityTargetType;
                 float sq = (health.transform.position - origin).sqrMagnitude;
-                if (sq > bestSq)
+                if (sq > rangeSq)
                     continue;
 
+                bool betterPriority = priority < bestPriority;
+                bool sameAndNearer = priority == bestPriority && sq < bestSq;
+                if (!betterPriority && !sameAndNearer)
+                    continue;
+
+                bestPriority = priority;
                 bestSq = sq;
                 best = health.transform;
             }

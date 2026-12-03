@@ -16,8 +16,11 @@ namespace _Project.Scripts.Persistence.TempSave
             _store = store ?? throw new ArgumentNullException(nameof(store));
         }
 
+        
         public ShipBuildRecord Capture(ShipLoadout loadout, string shipName)
         {
+            float health = loadout.totalHealth > 0f ? loadout.totalHealth : 100f;
+            
             if (loadout?.hull == null) return null;
 
             var record = new ShipBuildRecord
@@ -30,8 +33,8 @@ namespace _Project.Scripts.Persistence.TempSave
                 totalPowerDraw = loadout.totalPowerDraw,
                 totalDamageOutput = loadout.totalDamageOutput,
                 
-                maxHealth = 100f,
-                currentHealth = 100f,
+                maxHealth = health,
+                currentHealth = health,
                 
             };
 

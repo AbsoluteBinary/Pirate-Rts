@@ -161,6 +161,8 @@ GameObject:
   - component: {fileID: 1396962869254727666}
   - component: {fileID: 3237146903498085256}
   - component: {fileID: 6021366299380718226}
+  - component: {fileID: 5238414592188961353}
+  - component: {fileID: 2204040411062275720}
   m_Layer: 12
   m_Name: Wall
   m_TagString: Untagged
@@ -278,6 +280,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.LevelEditor.PlaceableObject
   sizeInCells: {x: 1, y: 1}
   requiresLandTile: 1
+--- !u!114 &5238414592188961353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4960684838153844262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61ef1f8c6be3437ab7505cf5b1b2483c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.ShipID
+  side: 1
+  priorityTargetType: 1
+--- !u!114 &2204040411062275720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4960684838153844262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e289130af0cb5104a93203a0f69bde0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.Health
+  destructionVFX: {fileID: 0}
+  destructionSound: {fileID: 0}
+  destructionDelay: 0.8
+  maxHealth: 100
+  OnPlayerDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls: []
+  shipVFX: {fileID: 0}
 --- !u!1 &6553525804421210099
 GameObject:
   m_ObjectHideFlags: 0

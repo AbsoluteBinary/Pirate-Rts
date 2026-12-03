@@ -8,6 +8,7 @@ namespace _Project.Scripts.Harbour.Modules
         [Header("Armour Specific")]
         public ArmourCategory category = ArmourCategory.Light;
 
+        public float health = 50f;
         public int armorValue = 120;
         public float damageReduction = 0.25f;   // percentage
         public int weightPenalty = 80;

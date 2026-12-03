@@ -17,6 +17,7 @@ namespace _Project.Scripts.Player
         {
             return currentHealth;
         }
+        
 
         public void SetHealth(int health)
         {

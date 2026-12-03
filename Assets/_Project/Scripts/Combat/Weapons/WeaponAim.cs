@@ -133,7 +133,7 @@ namespace _Project.Scripts.Combat.Weapons
             round.Launch(shot * Vector3.forward, mount.Weapon.bulletSpeed, 6f);
             PlayRecoil();
             nextFireTime = Time.time + mount.Weapon.fireRate;
-            Debug.Log($"[WeaponAim] {name} fired at {target.name}.", this);
+            //Debug.Log($"[WeaponAim] {name} fired at {target.name}.", this);
         }
 
         private string BlockReason()

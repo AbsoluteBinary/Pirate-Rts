@@ -85,6 +85,35 @@ namespace _Project.Scripts.Combat
             Commit();
         }
         
+        // Test Log to display current health and max health for debugging purposes
+        [ContextMenu("Log Health")]
+        private void LogHealth()
+        {
+            Debug.Log($"[Health] Current: {currentHealth}, Max: {maxHealth}");
+        }
+        
+        //[ContextMenu("Log Hold")]
+        // private void LogHold()
+        // {
+        //     if (FleetGovernor.Instance == null || catalog == null)
+        //     {
+        //         Debug.LogWarning("[Hold] Governor or catalog is missing.", this);
+        //         return;
+        //     }
+        //
+        //     TargetDefinition definition = catalog.Get(targetId);
+        //     TargetHold hold = FleetGovernor.Instance.GetHold(definition);
+        //
+        //     if (hold == null)
+        //     {
+        //         Debug.LogWarning($"[Hold] No definition for {targetId}.", this);
+        //         return;
+        //     }
+        //
+        //     Debug.Log($"[Hold] {hold.targetId} | {hold.resourceName} | amount={hold.amount}/{hold.fullAmount} | refill={hold.replenishRemaining:0.0}s", this);
+        // }
+        
+        
         /// <summary>
         /// Sets a new maximum health value and optionally resets current health.
         /// </summary>

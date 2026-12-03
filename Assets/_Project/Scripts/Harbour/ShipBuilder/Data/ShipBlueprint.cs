@@ -71,6 +71,7 @@ namespace _Project.Scripts.Harbour.ShipBuilder.Data
             }
 
             totalWeight = loadout.totalWeight;
+            totalHealth = loadout.totalHealth > 0f ? loadout.totalHealth : 100f;
             CalculateStats();
         }
     }
