@@ -15,5 +15,6 @@ namespace _Project.Scripts.Combat.Weapons.Data
         public int magazineCapacity;
         public float reloadTime;
         public float erosionDamage;
+        public bool canTargetWalls;
     }
 }

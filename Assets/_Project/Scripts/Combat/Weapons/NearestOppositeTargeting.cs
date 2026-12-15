@@ -51,6 +51,9 @@ namespace _Project.Scripts.Combat.Weapons
                 if (other == null || other.Side != wanted)
                     continue;
 
+                if (!mount.Weapon.canTargetWalls && other.PriorityTargetType == PriorityTargetType.Wall)
+                    continue;
+
                 // First in the enum is the highest priority. A smaller value wins.
                 int priority = (int)other.PriorityTargetType;
                 float sq = (health.transform.position - origin).sqrMagnitude;

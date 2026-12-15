@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using _Project.Scripts.Combat;
 using _Project.Scripts.PlayerShip_Movement.Combat;
 using _Project.Scripts.Fleet;
+using _Project.Scripts.Fleet.Targets;
 using _Project.Scripts.Persistence.TempSave;
 using _Project.Scripts.UI.WorldMap.HUDInteractions;
 using UnityEngine;
@@ -29,6 +30,10 @@ namespace _Project.Scripts.UI.Combat
         private static readonly Color RowBorder = new Color(0.25f, 0.35f, 0.55f);
         private static readonly Color RowSelected = new Color(0.85f, 0.72f, 0.35f);
         private static readonly Color RowBackground = new Color(0.06f, 0.08f, 0.14f, 0.92f);
+
+        private Label _repairTimer;
+        private string _repairTargetId;
+        private float _repairRemaining;
 
         private void OnEnable()
         {
@@ -66,6 +71,46 @@ namespace _Project.Scripts.UI.Combat
             UnbindFleetHealth();
         }
 
+        // Repair B (turrets) is the longest clock, so it stands for the whole target.
+        // Read once per target id, then count down locally. The HUD never writes the file.
+        private void Update()
+        {
+            if (_repairTimer == null)
+                return;
+
+            string id = PendingBattle.TargetId;
+            if (string.IsNullOrEmpty(id))
+            {
+                _repairTargetId = null;
+                _repairRemaining = 0f;
+                _repairTimer.style.display = DisplayStyle.None;
+                return;
+            }
+
+            if (id != _repairTargetId)
+            {
+                _repairTargetId = id;
+                _repairRemaining = TargetStatusFile.TryGet(id, out float a, out float b, out float c) ? b : 0f;
+            }
+            else if (_repairRemaining > 0f)
+            {
+                _repairRemaining -= Time.deltaTime;
+            }
+
+            if (_repairRemaining <= 0f)
+            {
+                _repairRemaining = 0f;
+                _repairTimer.style.display = DisplayStyle.None;
+                return;
+            }
+
+            int total = Mathf.CeilToInt(_repairRemaining);
+            int mm = total / 60;
+            int ss = total % 60;
+            _repairTimer.text = $"Repair {mm:00}:{ss:00}";
+            _repairTimer.style.display = DisplayStyle.Flex;
+        }
+
         private void OnUIReady(PanelRenderer renderer, VisualElement root)
         {
             root.Clear();
@@ -90,6 +135,25 @@ namespace _Project.Scripts.UI.Combat
             endBattle.style.borderBottomRightRadius = 6;
             endBattle.clicked += OnEndBattleClicked;
             bar.Add(endBattle);
+
+            _repairTimer = new Label { name = "RepairTimer" };
+            _repairTimer.style.position = Position.Absolute;
+            _repairTimer.style.top = 12;
+            _repairTimer.style.left = 16;
+            _repairTimer.style.fontSize = 18;
+            _repairTimer.style.color = Color.white;
+            _repairTimer.style.backgroundColor = new Color(0.06f, 0.08f, 0.14f, 0.92f);
+            _repairTimer.style.paddingTop = 8;
+            _repairTimer.style.paddingBottom = 8;
+            _repairTimer.style.paddingLeft = 8;
+            _repairTimer.style.paddingRight = 8;
+            _repairTimer.style.borderTopLeftRadius = 4;
+            _repairTimer.style.borderTopRightRadius = 4;
+            _repairTimer.style.borderBottomLeftRadius = 4;
+            _repairTimer.style.borderBottomRightRadius = 4;
+            _repairTimer.style.display = DisplayStyle.None;
+            _repairTimer.pickingMode = PickingMode.Ignore;
+            root.Add(_repairTimer);
 
             root.Add(CreateShipPanel());
             root.Add(CreateMoveToggle());

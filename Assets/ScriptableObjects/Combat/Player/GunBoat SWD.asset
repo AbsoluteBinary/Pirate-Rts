@@ -22,3 +22,4 @@ MonoBehaviour:
   magazineCapacity: 25
   reloadTime: 4
   erosionDamage: 0
+  canTargetWalls: 0

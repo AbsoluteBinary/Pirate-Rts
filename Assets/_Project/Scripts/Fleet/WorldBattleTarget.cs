@@ -33,7 +33,7 @@ namespace _Project.Scripts.Fleet
                 return;
             }
 
-            Debug.Log($"[Hold] {hold.targetId} | {hold.resourceName} | amount={hold.amount}/{hold.fullAmount} | refill={hold.replenishRemaining:0.0}s", this);
+            Debug.Log($"[Hold] {hold.targetId} | A={hold.repairRemainingA:0.0}s | B={hold.repairRemainingB:0.0}s | C={hold.repairRemainingC:0.0}s", this);
         }
         
         

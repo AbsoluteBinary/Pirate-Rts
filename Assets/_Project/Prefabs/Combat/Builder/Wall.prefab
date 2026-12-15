@@ -293,7 +293,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Combat.ShipID
   side: 1
-  priorityTargetType: 1
+  priorityTargetType: 5
 --- !u!114 &2204040411062275720
 MonoBehaviour:
   m_ObjectHideFlags: 0

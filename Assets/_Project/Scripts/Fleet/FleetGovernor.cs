@@ -153,16 +153,16 @@ namespace _Project.Scripts.Fleet
         {
             foreach (TargetHold hold in _holds.Values)
             {
-                if (hold.replenishRemaining <= 0f)
-                    continue;
-
-                hold.replenishRemaining -= Time.deltaTime;
                 if (hold.replenishRemaining > 0f)
-                    continue;
+                {
+                    hold.replenishRemaining -= Time.deltaTime;
+                    if (hold.replenishRemaining <= 0f)
+                    {
+                        hold.replenishRemaining = 0f;
+                        hold.amount = hold.fullAmount;
+                    }
+                }
 
-                hold.replenishRemaining = 0f;
-                hold.amount = hold.fullAmount;
-                
                 if (hold.repairRemainingA > 0f)
                 {
                     hold.repairRemainingA -= Time.deltaTime;
@@ -184,13 +184,24 @@ namespace _Project.Scripts.Fleet
                         hold.repairRemainingC = 0f;
                 }
             }
-            
         }
         
         public void BeginCategoryRepair(string targetId, BuildingCategory category, float duration)
         {
-            if (string.IsNullOrEmpty(targetId) || duration <= 0f || !_holds.TryGetValue(targetId, out TargetHold hold))
+            if (string.IsNullOrEmpty(targetId))
+            {
+                Debug.LogWarning($"[Governor] BeginCategoryRepair: empty targetId (category {category}).");
                 return;
+            }
+
+            if (duration <= 0f)
+                return;
+
+            if (!_holds.TryGetValue(targetId, out TargetHold hold))
+            {
+                hold = new TargetHold { targetId = targetId };
+                _holds.Add(targetId, hold);
+            }
 
             if (category == BuildingCategory.A && hold.repairRemainingA <= 0f)
                 hold.repairRemainingA = duration;

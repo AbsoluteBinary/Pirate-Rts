@@ -33,6 +33,15 @@ namespace _Project.Scripts.Combat
         private bool _damagedTurrets;
         private bool _damagedStores;
 
+        private bool _hasSnapshot;
+        private float _wallTime;
+        private float _turretTime;
+        private float _storeTime;
+        private string _targetId;
+        private List<string> _destroyedIds = new List<string>();
+        private readonly List<GameObject> _hiddenDestroyed = new List<GameObject>();
+        private float _repairB;
+
         public event Action BattleEnded;
 
         private void Awake()
@@ -44,11 +53,15 @@ namespace _Project.Scripts.Combat
         private void OnEnable()
         {
             TargetHold hold = CurrentHold();
+            _hasSnapshot = false;
+            _targetId = PendingBattle.TargetId;
             _applying = true;
             ApplyList(walls, WallsHealth, RepairLeft(hold, BuildingCategory.A));
             ApplyList(turrets, TurretHealth, RepairLeft(hold, BuildingCategory.B));
             ApplyList(stores, StoreHealth, RepairLeft(hold, BuildingCategory.C));
             _applying = false;
+
+            HideDestroyed();
 
             Listen(walls, OnWallDamaged, OnWallDied, true);
             Listen(turrets, OnTurretDamaged, OnTurretDied, true);
@@ -61,6 +74,106 @@ namespace _Project.Scripts.Combat
             Listen(turrets, OnTurretDamaged, OnTurretDied, false);
             Listen(stores, OnStoreDamaged, OnStoreDied, false);
             HandOff();
+        }
+
+        // Counts down the saved turret repair (B). When it runs out, the buildings that were
+        // switched off on load come back on, at the full health ApplyList gave them. Never writes the file.
+        private void Update()
+        {
+            if (_hiddenDestroyed.Count == 0 || _repairB <= 0f)
+                return;
+
+            _repairB -= Time.deltaTime;
+            if (_repairB > 0f)
+                return;
+
+            _repairB = 0f;
+            for (int i = 0; i < _hiddenDestroyed.Count; i++)
+            {
+                if (_hiddenDestroyed[i] != null)
+                    _hiddenDestroyed[i].SetActive(true);
+            }
+
+            _hiddenDestroyed.Clear();
+        }
+
+        private void HideDestroyed()
+        {
+            _hiddenDestroyed.Clear();
+            _repairB = 0f;
+
+            string id = !string.IsNullOrEmpty(PendingBattle.TargetId) ? PendingBattle.TargetId : _targetId;
+            if (!TargetStatusFile.TryGet(id, out float a, out float b, out float c, out List<string> destroyed))
+                return;
+
+            if (b > 0f)
+            {
+                HideFrom(walls, destroyed);
+                HideFrom(turrets, destroyed);
+                HideFrom(stores, destroyed);
+                _repairB = b;
+            }
+
+            Debug.Log($"[TargetGovernor] hiding {_hiddenDestroyed.Count} destroyed");
+        }
+
+        private void HideFrom(List<Health> list, List<string> destroyed)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                Health health = list[i];
+                if (health == null || !destroyed.Contains(StableId(health.transform)))
+                    continue;
+
+                health.gameObject.SetActive(false);
+                _hiddenDestroyed.Add(health.gameObject);
+            }
+        }
+
+        private List<string> CollectDestroyed()
+        {
+            var ids = new List<string>();
+            AddDestroyed(walls, ids);
+            AddDestroyed(turrets, ids);
+            AddDestroyed(stores, ids);
+
+            // Still switched off from an earlier visit: keep them in the saved list.
+            for (int i = 0; i < _hiddenDestroyed.Count; i++)
+            {
+                GameObject go = _hiddenDestroyed[i];
+                if (go == null || go.activeSelf)
+                    continue;
+
+                string hiddenId = StableId(go.transform);
+                if (!ids.Contains(hiddenId))
+                    ids.Add(hiddenId);
+            }
+
+            return ids;
+        }
+
+        private static void AddDestroyed(List<Health> list, List<string> ids)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                Health health = list[i];
+                if (health == null)
+                    continue;
+
+                // CurrentHealth catches the killing blow, which fires OnHealthChanged before IsDead is set.
+                if (health.IsDead || health.CurrentHealth <= 0f)
+                    ids.Add(StableId(health.transform));
+            }
+        }
+
+        // Scene path with sibling indexes, e.g. "Combat Layout[0]/Turrets[2]/Turret[1]".
+        // Names alone repeat (three "Turret" objects), so the index keeps each id unique.
+        private static string StableId(Transform t)
+        {
+            var parts = new List<string>();
+            for (Transform current = t; current != null; current = current.parent)
+                parts.Insert(0, $"{current.name}[{current.GetSiblingIndex()}]");
+            return string.Join("/", parts);
         }
 
         private void ApplyList(List<Health> list, float maxHealth, float repairLeft)
@@ -109,7 +222,12 @@ namespace _Project.Scripts.Combat
 
         private void Mark(BuildingCategory category, float current, float maxHealth)
         {
-            if (_applying || current >= maxHealth)
+            if (_applying)
+                return;
+
+            Snapshot();
+
+            if (current >= maxHealth)
                 return;
 
             if (category == BuildingCategory.A)
@@ -129,8 +247,10 @@ namespace _Project.Scripts.Combat
                 return;
 
             _battleEnded = true;
+            Snapshot();
+            HandOff();
             BattleEnded?.Invoke();
-            Debug.Log("[TargetGovernor] Battle ended. All buildings destroyed.", this);
+            Debug.Log("[TargetGovernor] Battle ended. Repair started from remaining health.", this);
         }
 
         private bool AllDead()
@@ -163,18 +283,69 @@ namespace _Project.Scripts.Combat
 
         private void HandOff()
         {
-            if (FleetGovernor.Instance == null || string.IsNullOrEmpty(PendingBattle.TargetId))
+            // PendingBattle.TargetId is cleared by the map scene before the combat scene unloads,
+            // so fall back to the id captured while the battle was live.
+            string id = !string.IsNullOrEmpty(PendingBattle.TargetId) ? PendingBattle.TargetId : _targetId;
+
+            // Use the times captured while the buildings were alive. At scene unload the
+            // Health objects can already be destroyed, so only read the lists if nothing was captured.
+            if (!_hasSnapshot)
+                Snapshot();
+
+            float wallTime = _wallTime;
+            float turretTime = _turretTime;
+            float storeTime = _storeTime;
+
+            Debug.Log($"[HandOff] id='{id}' A={wallTime:0.0} B={turretTime:0.0} C={storeTime:0.0}");
+
+            if (FleetGovernor.Instance == null || string.IsNullOrEmpty(id))
+            {
+                Debug.LogWarning($"[HandOff] Skipped. governor={FleetGovernor.Instance != null} pendingId='{PendingBattle.TargetId}' cachedId='{_targetId}'");
                 return;
+            }
 
-            string id = PendingBattle.TargetId;
+            if (wallTime > 0f)
+                FleetGovernor.Instance.BeginCategoryRepair(id, BuildingCategory.A, wallTime);
+            if (turretTime > 0f)
+                FleetGovernor.Instance.BeginCategoryRepair(id, BuildingCategory.B, turretTime);
+            if (storeTime > 0f)
+                FleetGovernor.Instance.BeginCategoryRepair(id, BuildingCategory.C, storeTime);
+            
+            TargetStatusFile.Write(id, wallTime, turretTime, storeTime, _destroyedIds);
+        }
+
+        private void Snapshot()
+        {
+            if (!string.IsNullOrEmpty(PendingBattle.TargetId))
+                _targetId = PendingBattle.TargetId;
+
             CurrentHold();
+            _wallTime = RepairFor(walls, WallsHealth, WallsRepair);
+            _turretTime = RepairFor(turrets, TurretHealth, TurretRepair);
+            _storeTime = RepairFor(stores, StoreHealth, StoreRepair);
+            _destroyedIds = CollectDestroyed();
+            _hasSnapshot = true;
+        }
 
-            if (_damagedWalls)
-                FleetGovernor.Instance.BeginCategoryRepair(id, BuildingCategory.A, WallsRepair);
-            if (_damagedTurrets)
-                FleetGovernor.Instance.BeginCategoryRepair(id, BuildingCategory.B, TurretRepair);
-            if (_damagedStores)
-                FleetGovernor.Instance.BeginCategoryRepair(id, BuildingCategory.C, StoreRepair);
+        private float RepairFor(List<Health> list, float maxEach, float fullDuration)
+        {
+            float max = 0f;
+            float current = 0f;
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                Health health = list[i];
+                if (health == null)
+                    continue;
+
+                max += maxEach;
+                current += Mathf.Clamp(health.CurrentHealth, 0f, maxEach);
+            }
+
+            if (max <= 0f || current >= max)
+                return 0f;
+
+            return fullDuration * (1f - current / max);
         }
 
         private TargetHold CurrentHold()
